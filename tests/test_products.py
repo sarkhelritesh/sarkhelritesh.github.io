@@ -30,6 +30,7 @@ def test_videos_are_video_links(key, path):
 def test_home_page_links_to_both(contexts_page):
     for path in PAGES.values():
         contexts_page.click(f'main a[href="/{path}/"]')
+        contexts_page.wait_for_url(f"**/{path}/")
         assert contexts_page.locator("h1").inner_text() in ("Rufus", "Alexa+")
         contexts_page.go_back()
 

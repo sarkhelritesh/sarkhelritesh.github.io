@@ -96,7 +96,7 @@ def test_keyboard_users_can_skip_the_menu(page):
     page.locator(".skip").focus()
     assert page.locator(".skip").bounding_box()["x"] >= 0, "the skip link should appear when focused"
     page.keyboard.press("Enter")
-    assert page.url.endswith("#content")
+    page.wait_for_url(re.compile(r"#content$"))  # the address can change a moment after the key press
 
 
 def test_pages_load_without_errors(page):
