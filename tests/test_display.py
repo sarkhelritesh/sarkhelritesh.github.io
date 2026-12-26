@@ -120,6 +120,9 @@ def test_menu(open_page, screen, theme):
         assert links.count() == len([p for p in INNER if p.count("/") == 2]), path
         tops = page.evaluate("[...new Set([...document.querySelectorAll('.masthead li')].map(e => Math.round(e.getBoundingClientRect().top)))]")
         assert len(tops) <= (2 if screen.width <= PHONE_MAX else 1), f"{path}: menu takes {len(tops)} lines"
+        if screen.width > PHONE_MAX:
+            name, menu = (page.locator(s).bounding_box() for s in (".site-name", ".masthead ul"))
+            assert menu["y"] < name["y"] + name["height"], f"{path}: the menu dropped below the name"
         current = page.locator(".masthead li a[aria-current]")
         if path == "/":
             assert page.locator(".site-name[aria-current=page]").count() == 1
