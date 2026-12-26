@@ -129,11 +129,11 @@ def test_publications(page):
     years = [int(y) for y in page.locator("main h2").all_inner_texts()]
     assert years == sorted(set(years), reverse=True), "years should run newest first, without repeats"
     assert min(years) >= 2022
-    papers = page.locator(".pubs > li")
+    papers = page.locator(".pubs li")
     assert papers.count() >= 1
     for paper in papers.all():
         assert paper.locator("a.title").get_attribute("href").startswith(("http", "/"))
-        assert paper.locator("em").inner_text().strip(), "every paper needs a venue"
+        assert paper.locator(".short").inner_text().strip() and paper.locator(".venue").inner_text().strip(), "every paper needs a venue"
     assert page.locator("main > p a").get_attribute("href").startswith("https://scholar.google.com/")
 
 

@@ -56,3 +56,24 @@ def test_structured_data_describes_the_right_person():
     assert person["worksFor"]["alternateName"] == "IIT Kharagpur"
     assert len(person["sameAs"]) >= 5 and all(u.startswith("https://") for u in person["sameAs"])
     assert (SITE / person["image"].removeprefix(HOST + "/")).is_file()
+
+
+def structured(path):
+    found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', PAGES[path], re.S)
+    return {d.get("@type", "Graph"): d for d in map(json.loads, found)}
+
+
+@pytest.mark.parametrize("path", [p for p in PAGES if p != "/"])
+def test_breadcrumbs_lead_home(path):
+    trail = structured(path)["BreadcrumbList"]["itemListElement"]
+    assert [t["position"] for t in trail] == list(range(1, len(trail) + 1))
+    assert trail[0]["item"] == HOST + "/" and trail[-1]["item"] == HOST + path
+
+
+def test_papers_are_described_with_their_authors():
+    items = structured("/publications/")["CollectionPage"]["mainEntity"]["itemListElement"]
+    assert len(items) >= 5
+    for i in items:
+        paper = i["item"]
+        assert paper["headline"] and paper["url"].startswith("http") and re.fullmatch(r"20\d\d", paper["datePublished"])
+        assert [a["@id"] for a in paper["author"] if "@id" in a] == [HOST + "/#person"], paper["headline"]

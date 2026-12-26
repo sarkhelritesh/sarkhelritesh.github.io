@@ -1,0 +1,11 @@
+{%- comment -%} Lets search results show "Ritesh Sarkhel > Courses" in place of a web address {%- endcomment -%}
+{%- assign parent = site.nav | where: "url", page.section | first -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ "/" | absolute_url | jsonify }} },
+  {%- if parent %}
+  { "@type": "ListItem", "position": 2, "name": {{ parent.title | jsonify }}, "item": {{ parent.url | absolute_url | jsonify }} },
+  {%- endif %}
+  { "@type": "ListItem", "position": {% if parent %}3{% else %}2{% endif %}, "name": {{ page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+] }
+</script>

@@ -34,3 +34,5 @@ pytest tests -n auto
 Icons: Font Awesome Free (CC BY 4.0). Favicon letter: Orbitron (SIL Open Font License).
 
 After changing the favicon, raise the `?v=` number on its links in `_layouts/page.html` so browsers fetch the new one.
+
+`ce0e1534e96aabeea8409e3fa5b6dd3b.txt` proves ownership to IndexNow, which tells Bing and other search engines about changes. Keep it.

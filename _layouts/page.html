@@ -35,6 +35,11 @@
   <meta name="twitter:card" content="summary">
   {%- if page.url == "/" %}
   {% include person.html %}
+  {%- elsif page.url != "/404.html" %}
+  {% include breadcrumbs.html %}
+  {%- endif %}
+  {%- if page.url == "/publications/" %}
+  {% include papers.html %}
   {%- endif %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}?v=2">

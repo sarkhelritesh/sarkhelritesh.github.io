@@ -109,19 +109,24 @@ main dt a { font-weight: 600; }
 
 /* Service: one block per year, short names lined up so they are easy to scan */
 main .years { display: block; border-bottom: 1px solid var(--line); }
-.years > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px 0; padding: 16px 0; border-top: 1px solid var(--line); }
-.years dt { grid-row: 1; color: var(--heading); font-weight: 600; }
+.years > div, .years > section { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px 0; padding: 16px 0; border-top: 1px solid var(--line); }
+.years dt, .years h2 { grid-row: 1; color: var(--heading); font-weight: 600; }
 .years dd { display: flex; line-height: 1.5; }
-.years dt, .years dd { line-height: 1.5; }
 .years dd strong { flex: 0 0 88px; }
 .years .muted { font-size: 15px; }
 
 /* Publications */
-.pubs { list-style: none; margin: 0; padding: 0; }
-.pubs > li { margin: 0 0 20px; }
+.pubs { border-bottom: 1px solid var(--line); }
+main .pubs h2 { margin: 0; font-size: inherit; line-height: 1.5; }
+.pubs ul { list-style: none; margin: 0; padding: 0; }
+.pubs li { display: flex; margin: 0 0 20px; line-height: 1.5; }
+.pubs li:last-child { margin-bottom: 0; }
+.pubs .short { flex: 0 0 88px; }
+.pubs p { margin: 2px 0 0; }
 .pubs .title { font-weight: 600; color: var(--heading); }
 .pubs a.title { color: var(--link); }
 .more { font-size: 15px; }
+.pubs .more { margin-top: 2px; }
 .more a { margin-right: 14px; }
 .pubs summary { cursor: pointer; font-size: 15px; color: var(--muted); }
 .pubs details p { margin: 6px 0 0; font-size: 16px; }
@@ -224,10 +229,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   main dl { display: block; }
   main dt { margin-top: 14px; font-size: 15px; }
   main dd + dd { margin-top: 6px; }
-  .years > div { display: block; padding: 14px 0; }
-  .years dt { margin: 0 0 8px; font-size: 16px; }
+  .years > div, .years > section { display: block; padding: 14px 0; }
+  .years dt, main .pubs h2 { margin: 0 0 8px; font-size: 16px; }
   .years dd + dd { margin-top: 12px; }
-  .years dd strong { flex-basis: 76px; }
+  .years dd strong, .pubs .short { flex-basis: 76px; }
 }
 /* Windows high-contrast mode replaces our colors, so the menu icon must use the system ones */
 @media (forced-colors: active) {
