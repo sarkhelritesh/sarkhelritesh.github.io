@@ -17,7 +17,12 @@ I am an Assistant Professor in the Department of Computer Science and Engineerin
 [More news](/news/)
 
 <figure>
-  <img src="{{ '/assets/img/illustration.svg' | relative_url }}" width="960" height="460" alt="Cartoon of Ritesh at a desk while a small robot carries information from a printed page to a table. Through the sunny window behind him, other robots come one at a time to water a flower, stack boxes and push a cart.">
+  <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="{{ '/assets/img/illustration-phone-dark.svg' | relative_url }}" width="530" height="404">
+    <source media="(max-width: 700px)" srcset="{{ '/assets/img/illustration-phone.svg' | relative_url }}" width="530" height="404">
+    <source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/img/illustration-dark.svg' | relative_url }}" width="960" height="460">
+    <img src="{{ '/assets/img/illustration.svg' | relative_url }}" width="960" height="460" alt="Cartoon of Ritesh at a desk while a small robot carries information across the room. Through the sunny window behind him, other robots come one at a time to water a flower, stack boxes and push a cart.">
+  </picture>
   <figcaption>AI agents at work, with a human in the loop.</figcaption>
 </figure>
 

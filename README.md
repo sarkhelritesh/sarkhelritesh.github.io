@@ -12,7 +12,8 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Syllabus pages | the files in `syllabi/` |
 | News, projects, talks, service | the `.md` file with that name |
 | Photo | `assets/img/ritesh.jpg` (square, 800 px or larger) |
-| Home page illustration | `assets/img/illustration.svg` |
+| Home page illustration | `assets/img/illustration*.svg` (light, dark, and phone versions of each) |
+| Favicon | `assets/img/favicon.svg`, `favicon.ico`, `assets/img/apple-touch-icon.png` |
 | Colors and layout | `assets/css/style.css` |
 
 Icons: Font Awesome Free (CC BY 4.0).
