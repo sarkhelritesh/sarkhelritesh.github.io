@@ -8,7 +8,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Home page | `index.md` |
 | Publications | `_data/publications.yml` (newest first) |
 | Courses | `_data/courses.yml` (newest first) |
-| News, projects, talks, service, awards | the `.md` file with that name |
+| News, projects, talks, service | the `.md` file with that name |
 | Photo | `assets/img/ritesh.jpg` (square) |
 | Home page illustration | `assets/img/illustration.svg` |
 | Colors and layout | `assets/css/style.css` |
