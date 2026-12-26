@@ -29,4 +29,6 @@ jekyll build
 pytest tests -n auto
 ```
 
-Icons: Font Awesome Free (CC BY 4.0).
+Icons: Font Awesome Free (CC BY 4.0). Favicon letter: Orbitron (SIL Open Font License).
+
+After changing the favicon, raise the `?v=` number on its links in `_layouts/page.html` so browsers fetch the new one.

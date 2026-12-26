@@ -23,7 +23,7 @@ def test_internal_links_and_files_exist(file):
 @pytest.mark.parametrize("icon", ["favicon.ico", "assets/img/favicon.svg", "assets/img/apple-touch-icon.png"])
 def test_icons_are_linked(icon):
     assert (SITE / icon).is_file()
-    assert f'href="/{icon}"' in (SITE / "index.html").read_text(encoding="utf-8")
+    assert f'href="/{icon}?v=' in (SITE / "index.html").read_text(encoding="utf-8")
 
 
 VISIBLE_ROBOTS = """time => {
