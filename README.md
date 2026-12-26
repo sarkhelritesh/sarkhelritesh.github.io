@@ -11,7 +11,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Blogs | `_data/blogs.yml` (newest first) |
 | Syllabus pages | the files in `syllabi/` |
 | News, projects, talks, service | the `.md` file with that name |
-| Photo | `assets/img/ritesh.jpg` (square) |
+| Photo | `assets/img/ritesh.jpg` (square, 800 px or larger) |
 | Home page illustration | `assets/img/illustration.svg` |
 | Colors and layout | `assets/css/style.css` |
 

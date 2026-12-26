@@ -2,7 +2,7 @@
 title: Blogs
 permalink: /blogs/
 ---
-Articles by [Jantram](https://jantram.github.io) researchers that I have shared on [LinkedIn]({{ site.author.linkedin }}), grouped by the month I shared them.
+Articles by [Jantram](https://jantram.github.io) researchers that I have shared on [LinkedIn]({{ site.author.linkedin }}).
 {% for m in site.data.blogs %}
 <h2>{{ m.month }}</h2>
 <ul>
