@@ -1,0 +1,10 @@
+<dl class="years">
+{%- for g in include.groups %}
+  <div>
+    <dt>{{ g.year }}</dt>
+    {%- for i in g.items %}
+    <dd>{% if i.short %}<strong>{{ i.short }}</strong> {% endif %}<span>{{ i.name }}{% assign more = i.track | default: i.role %}{% if more %}<br><span class="muted">{{ more }}</span>{% endif %}</span></dd>
+    {%- endfor %}
+  </div>
+{%- endfor %}
+</dl>

@@ -107,6 +107,15 @@ main dt { grid-column: 1; color: var(--muted); }
 main dd { grid-column: 2; margin: 0; }
 main dt a { font-weight: 600; }
 
+/* Service: one block per year, short names lined up so they are easy to scan */
+main .years { display: block; border-bottom: 1px solid var(--line); }
+.years > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px 0; padding: 16px 0; border-top: 1px solid var(--line); }
+.years dt { grid-row: 1; color: var(--heading); font-weight: 600; }
+.years dd { display: flex; line-height: 1.5; }
+.years dt, .years dd { line-height: 1.5; }
+.years dd strong { flex: 0 0 88px; }
+.years .muted { font-size: 15px; }
+
 /* Publications */
 .pubs { list-style: none; margin: 0; padding: 0; }
 .pubs > li { margin: 0 0 20px; }
@@ -215,6 +224,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   main dl { display: block; }
   main dt { margin-top: 14px; font-size: 15px; }
   main dd + dd { margin-top: 6px; }
+  .years > div { display: block; padding: 14px 0; }
+  .years dt { margin: 0 0 8px; font-size: 16px; }
+  .years dd + dd { margin-top: 12px; }
+  .years dd strong { flex-basis: 76px; }
 }
 /* Windows high-contrast mode replaces our colors, so the menu icon must use the system ones */
 @media (forced-colors: active) {

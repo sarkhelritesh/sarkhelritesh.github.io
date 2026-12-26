@@ -1,0 +1,42 @@
+# Service page, newest year first. In each list, a year holds one or more entries.
+
+committees:   # short and name are needed; track is optional
+  - year: 2027
+    items:
+      - { short: KDD, name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining }
+      - { short: ECAI, name: European Conference on Artificial Intelligence }
+  - year: 2026
+    items:
+      - { short: ICDE, name: IEEE International Conference on Data Engineering }
+  - year: 2025
+    items:
+      - { short: ICDE, name: IEEE International Conference on Data Engineering }
+  - year: 2024
+    items:
+      - { short: SIGMOD, name: International Conference on Management of Data, track: Demonstration track }
+      - { short: ICDE, name: IEEE International Conference on Data Engineering }
+  - year: 2023
+    items:
+      - short: EMNLP
+        name: Conference on Empirical Methods in Natural Language Processing
+        track: Speech and Multimodality track, and Summarization track
+      - short: ACL
+        name: Annual Meeting of the Association for Computational Linguistics
+        track: Language Grounding to Vision, Robotics, and Beyond track
+  - year: 2022
+    items:
+      - short: EMNLP
+        name: Conference on Empirical Methods in Natural Language Processing
+        track: Unsupervised and Weakly-Supervised Methods in NLP track
+
+events:       # name and role are needed
+  - year: 2021
+    items:
+      - { name: "First Year Engineering Design Showcase, The Ohio State University", role: Judge }
+      - { name: Undergraduate Research Forum for Engineering and Architecture, role: Judge }
+  - year: 2019
+    items:
+      - { name: Workshop on Human-In-the-Loop Data Analytics (HILDA), role: Student organizer }
+  - year: 2015
+    items:
+      - { name: IEEE 2nd International Conference on Recent Trends in Information Systems (ReTIS), role: Student organizer }

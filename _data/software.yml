@@ -6,8 +6,6 @@
     work out routes and check local advisories. It is open source and uses the Model Context Protocol
     (MCP). We released it in October 2026; our research intern Aman Basu built it with us.
   links:
-    - label: Website
-      url: https://kolkata-puja-website.onrender.com/
     - label: GitHub
       url: https://github.com/Jantram/kolkata-puja-mcp-server
     - label: Blog post

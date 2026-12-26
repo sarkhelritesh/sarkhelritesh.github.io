@@ -168,7 +168,18 @@ def test_software_links(page):
     page.goto("/software/")
     links = {a.inner_text(): a.get_attribute("href") for a in page.locator("main .more a").all()}
     assert links["GitHub"].startswith("https://github.com/")
-    assert "Blog post" in links and "Website" in links
+    assert "Blog post" in links
+
+
+def test_service_is_grouped_by_year(page):
+    page.goto("/service/")
+    committees = page.locator(".years").first
+    years = [int(y) for y in committees.locator("dt").all_inner_texts()]
+    assert years == sorted(set(years), reverse=True), "each year appears once, newest first"
+    for group in committees.locator("> div").all():
+        names = group.locator("dd strong")
+        assert names.count() == group.locator("dd").count() >= 1, "every committee starts with its short name"
+        assert len({round(n.bounding_box()["x"]) for n in names.all()}) == 1, "short names should line up"
 
 
 # ---- Search engines, sharing and safety ----
