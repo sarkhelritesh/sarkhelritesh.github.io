@@ -85,7 +85,7 @@ def test_name_and_home_icon_lead_home(page):
 
 
 def test_home_page_links_to_news_and_publications(page):
-    for name, path in (("More news", "news"), ("selected publications", "publications")):
+    for name, path in (("All news", "news"), ("publications", "publications")):
         page.goto("/")
         page.locator("main").get_by_role("link", name=name).click()
         page.wait_for_url(f"**/{path}/")

@@ -1,5 +1,5 @@
 {%- assign links = include.links -%}
-{%- assign groups = "reading|From the tech blogs,launch|Official videos,creators|From tech creators" | split: "," -%}
+{%- assign groups = "reading|Articles,launch|Videos from Amazon,creators|Reviews and explainers" | split: "," -%}
 {%- for g in groups %}{% assign part = g | split: "|" %}{% assign key = part[0] %}
 <h2>{{ part[1] }}</h2>
 <ul>

@@ -3,17 +3,17 @@
   --bg: #fff;
   --ink: #33383d;
   --heading: #1d2125;
-  --muted: #646c74;
+  --muted: #4f575e;
   --line: #e6e8ea;
-  --link: #1b6f8f;
-  --link-hover: #0f4a61;
+  --link: #165c77;
+  --link-hover: #0c3b4e;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14181b;
     --ink: #c6ced3;
     --heading: #eff3f5;
-    --muted: #94a1a9;
+    --muted: #a2aeb5;
     --line: #2a3238;
     --link: #74bfdb;
     --link-hover: #a5d9ec;
@@ -25,13 +25,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--link-hover); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible, summary:focus-visible, .pause:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 .wrap {
-  max-width: 1080px;
+  max-width: 1000px;
   margin: 0 auto;
   padding-left: max(20px, env(safe-area-inset-left));
   padding-right: max(20px, env(safe-area-inset-right));
@@ -79,7 +79,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 }
 
 /* Main column */
-main { max-width: 760px; overflow-wrap: break-word; }
+main { max-width: 704px; overflow-wrap: break-word; }
 main h1, main h2 { color: var(--heading); line-height: 1.25; }
 main h1 { font-size: 29px; margin: 0 0 14px; }
 main h2 { font-size: 20px; margin: 38px 0 10px; }
@@ -95,11 +95,17 @@ figure { margin: 30px 0 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
 figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 
-/* Two-column rows: years on the left, details on the right */
-.rows { margin: 0; }
-.rows > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 7px 0; }
-.rows dt { color: var(--muted); }
-.rows dd { margin: 0; }
+/* Only shown while the picture actually moves */
+.pause { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .pause { display: inline-block; margin-left: 6px; padding: 4px 6px; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+}
+
+/* Dates on the left, details on the right */
+main dl { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 10px 16px; margin: 0 0 18px; }
+main dt { grid-column: 1; color: var(--muted); }
+main dd { grid-column: 2; margin: 0; }
+main dt a { font-weight: 600; }
 
 /* Publications */
 .pubs { list-style: none; margin: 0; padding: 0; }
@@ -117,6 +123,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 /* Comfortable tap targets on touch screens */
 @media (pointer: coarse) {
+  .js .pause { min-height: 44px; }
   .masthead nav { padding-top: 16px; padding-bottom: 16px; }
   .masthead a { padding: 8px 0; }
   .more a { display: inline-block; padding: 9px 12px 9px 0; margin-right: 8px; }
@@ -205,9 +212,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .profile ul { margin-top: 4px; }
 }
 @media (max-width: 480px) {
-  .rows > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  main dl { display: block; }
+  main dt { margin-top: 14px; font-size: 15px; }
+  main dd + dd { margin-top: 6px; }
+}
+/* Windows high-contrast mode replaces our colors, so the menu icon must use the system ones */
+@media (forced-colors: active) {
+  .menu-button i, .menu-button i::before, .menu-button i::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-button[aria-expanded="true"] i { background: none; }
+  .menu-button[aria-expanded="true"] i::before, .menu-button[aria-expanded="true"] i::after { background: ButtonText; }
 }
 @media print {
-  :root { color-scheme: light; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #646c74; --link: #1b6f8f; }
-  .masthead ul, .menu-button, .skip { display: none !important; }
+  :root { color-scheme: light; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #4f575e; --link: #165c77; }
+  .masthead ul, .menu-button, .pause, .skip { display: none !important; }
 }

@@ -151,7 +151,7 @@ def test_links_are_easy_to_tap(open_page, screen, theme):
         if screen.width <= PHONE_MAX:
             page.locator(".menu-button").click()
         small = page.evaluate(
-            """() => [...document.querySelectorAll('.masthead li a, .menu-button, .profile a, .more a')]
+            """() => [...document.querySelectorAll('.masthead li a, .menu-button, .pause, .profile a, .more a')]
               .filter(e => e.offsetParent && e.getBoundingClientRect().height < 40)
               .map(e => e.textContent.trim() + ' ' + e.getBoundingClientRect().height)""")
         assert not small, f"{path}: {small}"

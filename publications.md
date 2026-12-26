@@ -14,7 +14,7 @@ For a more complete list, see my [Google Scholar profile]({{ site.author.scholar
     {% if p.authors %}{{ p.authors | replace: ". ", ".&nbsp;" | replace: "R.&nbsp;Sarkhel", "<strong>R.&nbsp;Sarkhel</strong>" }}<br>{% endif %}
     <em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}
     {%- if p.pdf or p.slides %}
-    <div class="more">{% if p.pdf %}<a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}{% if p.slides %}<a href="{{ p.slides | relative_url }}">Slides</a>{% endif %}</div>
+    <div class="more">{% if p.pdf %}<a href="{{ p.pdf | relative_url }}" aria-label="PDF: {{ p.title | escape }}">PDF</a>{% endif %}{% if p.slides %}<a href="{{ p.slides | relative_url }}" aria-label="Slides: {{ p.title | escape }}">Slides</a>{% endif %}</div>
     {%- endif %}
     {%- if p.summary %}
     <details><summary>Summary</summary><p>{{ p.summary }}</p></details>

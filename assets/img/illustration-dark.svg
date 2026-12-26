@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="t d">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="t d">
 <title id="t">Illustration of Ritesh Sarkhel working with AI agents</title>
 <desc id="d">A cartoon Ritesh sits at a desk in front of a sunny window. A small robot carries information from a printed page to a table. Outside, other robots come and go: one waters a flower, one stacks boxes and one pushes a cart.</desc>
 <style>
@@ -33,6 +33,8 @@
 @keyframes placed{0%,46%{opacity:0}46.5%,92%{opacity:1}98%,100%{opacity:0}}
 @keyframes cart{0%,64%{transform:translateX(730px)}98%,100%{transform:translateX(-180px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.stacker,.cart{display:none}}
+/* The Pause button on the page shows this file as illustration.svg#still */
+svg:target *{animation:none!important}svg:target .stacker,svg:target .cart{display:none}
 </style>
 <rect width="960" height="460" rx="12" fill="#1c2328"/>
 <!-- window -->

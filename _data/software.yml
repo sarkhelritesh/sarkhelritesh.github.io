@@ -2,9 +2,9 @@
 
 - name: Kolkata Durga Puja MCP Server
   about: >-
-    An open-source Model Context Protocol (MCP) server for Durga Puja visitors in and around Kolkata.
-    It lets AI assistants ground their answers in structured pandal records, calculated routes and
-    local advisories. Released by Jantram in October 2026 and built with research intern Aman Basu.
+    Ask an AI assistant about Durga Puja in Kolkata and it can use this server to look up pandals,
+    work out routes and check local advisories. It is open source and uses the Model Context Protocol
+    (MCP). We released it in October 2026; our research intern Aman Basu built it with us.
   links:
     - label: Website
       url: https://kolkata-puja-website.onrender.com/

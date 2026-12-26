@@ -65,7 +65,7 @@
   </div>
   <footer>
     <div class="wrap">&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}
-      {%- if site.google_analytics != "" or site.microsoft_clarity != "" %}<span class="stats">Uses {% if site.google_analytics != "" %}<a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a>{% endif %}{% if site.google_analytics != "" and site.microsoft_clarity != "" %} and {% endif %}{% if site.microsoft_clarity != "" %}<a href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a>{% endif %}, with cookies, to understand visits.</span>{% endif %}</div>
+      {%- if site.google_analytics != "" or site.microsoft_clarity != "" %}<span class="stats">This site uses {% if site.google_analytics != "" %}<a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a>{% endif %}{% if site.google_analytics != "" and site.microsoft_clarity != "" %} and {% endif %}{% if site.microsoft_clarity != "" %}<a href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a>{% endif %} cookies.</span>{% endif %}</div>
   </footer>
   <script>
     (function () {
@@ -77,6 +77,20 @@
         if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { toggle(false); button.focus(); }
       });
       window.addEventListener('pageshow', function () { toggle(false); });
+
+      // The picture stands still if you press Pause, or if your device asks for less motion
+      var pause = document.querySelector('.pause');
+      function still(on) {
+        document.querySelectorAll('figure source, figure img').forEach(function (e) {
+          var name = e.srcset ? 'srcset' : 'src';
+          e.setAttribute(name, e.getAttribute(name).replace('#still', '') + (on ? '#still' : ''));
+        });
+        pause.textContent = on ? 'Play animation' : 'Pause animation';
+      }
+      if (pause) {
+        pause.addEventListener('click', function () { still(pause.textContent === 'Pause animation'); });
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) still(true);
+      }
     })();
   </script>
 </body>
