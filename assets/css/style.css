@@ -48,6 +48,10 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .masthead li a[aria-current] { color: var(--heading); border-color: var(--link); }
 .masthead .site-name { color: var(--heading); font-weight: 700; }
 
+.home-icon { width: 15px; height: 15px; margin-left: 8px; vertical-align: -1px; color: var(--muted); }
+.site-name:hover .home-icon, .site-name[aria-current] .home-icon { color: var(--link); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Sidebar */
 .columns { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 56px; }
 .profile { font-size: 15px; line-height: 1.45; }
@@ -88,8 +92,8 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .pubs > li { margin: 0 0 20px; }
 .pubs .title { font-weight: 600; color: var(--heading); }
 .pubs a.title { color: var(--link); }
-.pubs .more { font-size: 15px; }
-.pubs .more a { margin-right: 14px; }
+.more { font-size: 15px; }
+.more a { margin-right: 14px; }
 .pubs summary { cursor: pointer; font-size: 15px; color: var(--muted); }
 .pubs details p { margin: 6px 0 0; font-size: 16px; }
 
@@ -104,14 +108,21 @@ footer .wrap { padding-top: 20px; padding-bottom: calc(28px + env(safe-area-inse
   .profile li a { display: inline-flex; align-items: center; min-height: 40px; }
   .profile li a .icon { top: calc(50% - 8px); }
   .profile li:not(:has(a)) { padding-top: 5px; padding-bottom: 5px; }
-  .pubs .more a { display: inline-block; padding: 9px 12px 9px 0; margin-right: 8px; }
+  .more a { display: inline-block; padding: 9px 12px 9px 0; margin-right: 8px; }
 }
 
 /* iPad and small laptops */
 @media (max-width: 1000px) {
-  .masthead nav { column-gap: 28px; }
-  .masthead ul { column-gap: 18px; }
+  .masthead nav { column-gap: 24px; }
+  .masthead ul { column-gap: 16px; }
+  .masthead a { font-size: 16px; }
   .columns { grid-template-columns: 198px minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 810px) {
+  .masthead nav { column-gap: 20px; }
+  .masthead ul { column-gap: 13px; }
+  .masthead a { font-size: 15.5px; }
 }
 
 /* Phones and narrow iPad windows */
@@ -120,6 +131,7 @@ footer .wrap { padding-top: 20px; padding-bottom: calc(28px + env(safe-area-inse
   .masthead nav { padding-top: 10px; padding-bottom: 8px; row-gap: 0; }
   .masthead .site-name { flex-basis: 100%; padding: 8px 0 6px; }
   .masthead ul { gap: 0 18px; }
+  .masthead a { font-size: 16px; }
   .masthead li a { padding: 10px 0 8px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 24px; padding-bottom: 40px; }
   main { max-width: none; }
@@ -138,6 +150,10 @@ footer .wrap { padding-top: 20px; padding-bottom: calc(28px + env(safe-area-inse
 
   /* Inner pages lead with their content; the profile follows it */
   .inner .profile { order: 2; border-top: 1px solid var(--line); padding-top: 24px; }
+}
+@media (max-width: 350px) {
+  .masthead ul { column-gap: 12px; }
+  .masthead li a { font-size: 14.5px; }
 }
 @media (max-width: 480px) {
   .rows > div { grid-template-columns: minmax(0, 1fr); gap: 0; }

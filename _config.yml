@@ -27,6 +27,7 @@ nav:
   - { title: Publications, url: /publications/ }
   - { title: Courses, url: /courses/ }
   - { title: Projects, url: /projects/ }
+  - { title: Software, url: /software/ }
   - { title: Talks, url: /talks/ }
   - { title: Service, url: /service/ }
   - { title: Blogs, url: /blogs/ }
@@ -35,4 +36,4 @@ markdown: kramdown
 defaults:
   - scope: { path: "" }
     values: { layout: page }
-exclude: [README.md]
+exclude: [README.md, tests]

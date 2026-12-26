@@ -1,0 +1,170 @@
+"""What visitors do on the site: move around, find contact details, papers, courses and blogs."""
+import re
+from collections import Counter
+
+import pytest
+
+from conftest import ROOT, SITE
+
+MENU = ["News", "Publications", "Courses", "Projects", "Software", "Talks", "Service", "Blogs"]
+VIEWPORTS = {"desktop": (1280, 800), "phone": (390, 844)}
+
+
+@pytest.fixture(params=VIEWPORTS, ids=list(VIEWPORTS))
+def page(request, browser, base_url):
+    width, height = VIEWPORTS[request.param]
+    context = browser.new_context(viewport={"width": width, "height": height}, base_url=base_url)
+    p = context.new_page()
+    p.problems = []
+    p.on("pageerror", lambda e: p.problems.append(str(e)))
+    p.on("response", lambda r: p.problems.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    yield p
+    context.close()
+
+
+def paths():
+    return ["/" + str(f.parent.relative_to(SITE)).replace("\\", "/").strip(".") for f in SITE.rglob("index.html")]
+
+
+# ---- Moving around ----
+
+def test_menu_items_and_order(page):
+    page.goto("/")
+    assert page.locator(".masthead li a").all_inner_texts() == MENU
+
+
+@pytest.mark.parametrize("item", MENU)
+def test_menu_opens_each_page(page, item):
+    page.goto("/")
+    page.locator(".masthead").get_by_role("link", name=item, exact=True).click()
+    page.wait_for_url(f"**/{item.lower()}/")
+    assert item.lower() in page.locator("h1").inner_text().lower()
+    assert not page.problems
+
+
+def test_name_and_home_icon_lead_home(page):
+    for target in (".site-name", ".site-name .home-icon"):
+        page.goto("/blogs/")
+        page.locator(target).click()
+        page.wait_for_url(re.compile(r":\d+/$"))
+        assert page.locator("h1").inner_text() == "About me"
+
+
+def test_home_page_links_to_news_and_publications(page):
+    for name, path in (("More news", "news"), ("selected publications", "publications")):
+        page.goto("/")
+        page.locator("main").get_by_role("link", name=name).click()
+        page.wait_for_url(f"**/{path}/")
+
+
+def test_keyboard_users_can_skip_the_menu(page):
+    page.goto("/")
+    page.locator(".skip").focus()
+    assert page.locator(".skip").bounding_box()["x"] >= 0, "the skip link should appear when focused"
+    page.keyboard.press("Enter")
+    assert page.url.endswith("#content")
+
+
+def test_pages_load_without_errors(page):
+    for path in paths():
+        page.goto(path)
+    assert not page.problems
+
+
+# ---- Profile ----
+
+def test_contact_details_on_every_page(page):
+    wanted = {
+        "Jantram research group": "https://jantram.github.io",
+        "Email": "mailto:ritesh@cse.iitkgp.ac.in",
+        "Google Scholar": "https://scholar.google.com/citations?user=6FE__csAAAAJ&hl=en",
+        "LinkedIn": "https://www.linkedin.com/in/ritesh-sarkhel-02525748/",
+        "GitHub": "https://github.com/sarkhelritesh",
+    }
+    for path in paths():
+        page.goto(path)
+        links = page.locator(".profile a")
+        found = {a.inner_text().strip(): a.get_attribute("href") for a in links.all()}
+        assert found == wanted, path
+
+
+# ---- Content ----
+
+def test_publications(page):
+    page.goto("/publications/")
+    years = [int(y) for y in page.locator("main h2").all_inner_texts()]
+    assert years == sorted(set(years), reverse=True), "years should run newest first, without repeats"
+    assert min(years) >= 2022
+    papers = page.locator(".pubs > li")
+    assert papers.count() >= 1
+    for paper in papers.all():
+        assert paper.locator("a.title").get_attribute("href").startswith(("http", "/"))
+        assert paper.locator("em").inner_text().strip(), "every paper needs a venue"
+    assert page.locator("main > p a").get_attribute("href").startswith("https://scholar.google.com/")
+
+
+def test_every_listed_course_syllabus_opens(page):
+    page.goto("/courses/")
+    count = page.get_by_role("link", name=re.compile("^Syllabus")).count()
+    assert count >= 1
+    for i in range(count):
+        page.goto("/courses/")
+        link = page.get_by_role("link", name=re.compile("^Syllabus")).nth(i)
+        course = link.get_attribute("aria-label").removeprefix("Syllabus for ")
+        link.click()
+        page.wait_for_url("**/courses/**/")
+        page.get_by_role("heading", name="Syllabus").wait_for()
+        assert page.locator("h1").inner_text() == course
+        page.get_by_role("link", name="All courses").click()
+        page.wait_for_url("**/courses/")
+
+
+def test_blogs_are_grouped_by_month_newest_first(page):
+    from datetime import datetime
+    page.goto("/blogs/")
+    months = [datetime.strptime(m, "%B %Y") for m in page.locator("main h2").all_inner_texts()]
+    assert months and months == sorted(set(months), reverse=True)
+    links = [a.get_attribute("href") for a in page.locator("main li a").all()]
+    assert all(h.startswith("https://") for h in links)
+    assert not [h for h, n in Counter(links).items() if n > 1], "the same article is listed twice"
+    assert page.locator("main li .muted").count() == len(links), "every article needs an author"
+
+
+def test_software_links(page):
+    page.goto("/software/")
+    links = {a.inner_text(): a.get_attribute("href") for a in page.locator("main .more a").all()}
+    assert links["GitHub"].startswith("https://github.com/")
+    assert "Blog post" in links and "Website" in links
+
+
+# ---- Search engines, sharing and safety ----
+
+def test_titles_and_descriptions(page):
+    titles = []
+    for path in paths():
+        page.goto(path)
+        titles.append(page.title())
+        assert "Ritesh Sarkhel" in page.title(), path
+        assert page.locator("h1").count() == 1, path
+        assert page.locator("meta[name=description]").get_attribute("content").strip(), path
+        assert page.locator("link[rel=canonical]").get_attribute("href").startswith("https://sarkhelritesh.github.io/"), path
+        assert page.locator("html").get_attribute("lang") == "en"
+        assert page.locator("img:not([alt])").count() == 0, path
+    assert len(titles) == len(set(titles)), "two pages share a title"
+
+
+def test_not_found_page_leads_home(page):
+    page.goto("/404.html")
+    page.locator("main").get_by_role("link", name="home page").click()
+    page.wait_for_url(re.compile(r":\d+/$"))
+
+
+def test_private_files_are_not_published():
+    for name in ("README.md", "tests", "_config.yml", "_data"):
+        assert not (SITE / name).exists(), name
+
+
+def test_older_paper_links_still_work():
+    """These addresses were shared from the previous version of the site."""
+    for file in [*(ROOT / "papers").glob("*.pdf"), *(ROOT / "slides").glob("*.pdf")]:
+        assert (SITE / file.relative_to(ROOT)).is_file(), file.name

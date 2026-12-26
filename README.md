@@ -8,6 +8,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Home page | `index.md` |
 | Publications | `_data/publications.yml` (newest first) |
 | Courses | `_data/courses.yml` (newest first) |
+| Software | `_data/software.yml` (newest first) |
 | Blogs | `_data/blogs.yml` (newest first) |
 | Syllabus pages | the files in `syllabi/` |
 | News, projects, talks, service | the `.md` file with that name |
@@ -15,5 +16,16 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Home page illustration | `assets/img/illustration*.svg` (light, dark, and phone versions of each) |
 | Favicon | `assets/img/favicon.svg`, `favicon.ico`, `assets/img/apple-touch-icon.png` |
 | Colors and layout | `assets/css/style.css` |
+
+## Tests
+
+`tests/` opens every page in a real browser at 17 screen sizes, in light and dark themes, and checks what visitors do: the menu, contact links, papers, courses, software and blogs. GitHub runs it on every push. To run it yourself:
+
+```
+pip install -r tests/requirements.txt
+playwright install chromium
+jekyll build
+pytest tests -n auto
+```
 
 Icons: Font Awesome Free (CC BY 4.0).
