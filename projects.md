@@ -3,7 +3,7 @@ title: Projects
 description: "Research projects and resources by Ritesh Sarkhel at IIT Kharagpur, including an annotated bibliography on visually rich documents."
 permalink: /projects/
 ---
-For current research projects, see the [Jantram](https://jantram.github.io) site.
+For current work, see [Jantram's research on agentic AI and LLMs](https://jantram.github.io/research/). To join the lab, see [PhD and research positions](https://jantram.github.io/join/).
 
 ## Open source and resources
 
