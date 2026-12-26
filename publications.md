@@ -1,8 +1,8 @@
 ---
-title: Publications
+title: Selected publications
 permalink: /publications/
 ---
-A complete list is on [Google Scholar]({{ site.author.scholar }}).
+For a more complete list, see my [Google Scholar profile]({{ site.author.scholar }}).
 {% assign years = site.data.publications | group_by: "year" %}
 {% for y in years %}
 <h2>{{ y.name }}</h2>
