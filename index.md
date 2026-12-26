@@ -17,7 +17,7 @@ I am an Assistant Professor in the Department of Computer Science and Engineerin
 [More news](/news/)
 
 <figure>
-  <img src="{{ '/assets/img/illustration.svg' | relative_url }}" width="960" height="600" alt="Cartoon of Ritesh at a desk with three small robots: one marks regions of a printed page, one carries a card, and one fills in a table.">
+  <img src="{{ '/assets/img/illustration.svg' | relative_url }}" width="960" height="460" alt="Cartoon of Ritesh at a desk while a small robot carries information from a printed page to a table.">
   <figcaption>AI agents at work, with a human in the loop.</figcaption>
 </figure>
 
