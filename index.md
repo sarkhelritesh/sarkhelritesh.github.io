@@ -38,6 +38,4 @@ I am an Assistant Professor in the Department of Computer Science and Engineerin
 
 <dl class="rows">
   <div><dt>2016&ndash;2022</dt><dd>Ph.D. in Computer Science and Engineering, The Ohio State University<br><span class="muted">Thesis: <a href="http://rave.ohiolink.edu/etdc/view?acc_num=osu1667174689895193">Data Preparation from Visually Rich Documents</a></span></dd></div>
-  <div><dt>2014&ndash;2016</dt><dd>Master&rsquo;s in Computer Science and Engineering, Jadavpur University</dd></div>
-  <div><dt>2008&ndash;2012</dt><dd>Bachelor&rsquo;s in Computer Science and Engineering, Jadavpur University</dd></div>
 </dl>

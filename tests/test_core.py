@@ -22,6 +22,12 @@ def page(request, browser, base_url):
     context.close()
 
 
+def open_menu(page):
+    """On phones the links sit behind the menu button."""
+    if page.locator(".menu-button").is_visible():
+        page.locator(".menu-button").click()
+
+
 def paths():
     return ["/" + str(f.parent.relative_to(SITE)).replace("\\", "/").strip(".") for f in SITE.rglob("index.html")]
 
@@ -30,16 +36,44 @@ def paths():
 
 def test_menu_items_and_order(page):
     page.goto("/")
-    assert page.locator(".masthead li a").all_inner_texts() == MENU
+    assert [t.strip() for t in page.locator(".masthead li a").all_text_contents()] == MENU
 
 
 @pytest.mark.parametrize("item", MENU)
 def test_menu_opens_each_page(page, item):
     page.goto("/")
+    open_menu(page)
     page.locator(".masthead").get_by_role("link", name=item, exact=True).click()
     page.wait_for_url(f"**/{item.lower()}/")
     assert item.lower() in page.locator("h1").inner_text().lower()
     assert not page.problems
+
+
+def test_phone_menu_opens_and_closes(browser, base_url):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, base_url=base_url)
+    page = context.new_page()
+    page.goto("/")
+    button, menu = page.locator(".menu-button"), page.locator("#menu")
+    assert button.get_attribute("aria-label") == "Menu"
+    for close in (button.click, lambda: page.keyboard.press("Escape"), lambda: page.mouse.click(200, 800)):
+        assert not menu.is_visible()
+        button.click()
+        assert menu.is_visible()
+        close()
+    assert not menu.is_visible()
+    page.evaluate("scrollTo(0, 600)")
+    assert page.locator(".masthead").bounding_box()["y"] == 0, "the bar should stay in reach while scrolling"
+    context.close()
+
+
+def test_menu_works_without_scripts(browser, base_url):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, base_url=base_url, java_script_enabled=False)
+    page = context.new_page()
+    page.goto("/")
+    assert not page.locator(".menu-button").is_visible()
+    page.locator("#menu").get_by_role("link", name="Blogs").click()
+    page.wait_for_url("**/blogs/")
+    context.close()
 
 
 def test_name_and_home_icon_lead_home(page):
@@ -84,7 +118,7 @@ def test_contact_details_on_every_page(page):
     for path in paths():
         page.goto(path)
         links = page.locator(".profile a")
-        found = {a.inner_text().strip(): a.get_attribute("href") for a in links.all()}
+        found = {a.text_content().strip(): a.get_attribute("href") for a in links.all()}
         assert found == wanted, path
 
 

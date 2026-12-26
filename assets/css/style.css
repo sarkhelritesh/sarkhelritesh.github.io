@@ -52,6 +52,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .site-name:hover .home-icon, .site-name[aria-current] .home-icon { color: var(--link); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Shown on phones only */
+.menu-button { display: none; }
+
 /* Sidebar */
 .columns { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 56px; }
 .profile { font-size: 15px; line-height: 1.45; }
@@ -128,37 +131,74 @@ footer .wrap { padding-top: 20px; padding-bottom: calc(28px + env(safe-area-inse
 /* Phones and narrow iPad windows */
 @media (max-width: 700px) {
   body { font-size: 16px; }
-  .masthead nav { padding-top: 10px; padding-bottom: 8px; row-gap: 0; }
-  .masthead .site-name { flex-basis: 100%; padding: 8px 0 6px; }
-  .masthead ul { gap: 0 18px; }
-  .masthead a { font-size: 16px; }
-  .masthead li a { padding: 10px 0 8px; }
-  .columns { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 24px; padding-bottom: 40px; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; padding-bottom: 40px; }
   main { max-width: none; }
   main h1 { font-size: 26px; }
 
-  /* Photo beside the name, contact links in two columns underneath */
+  /* One slim bar: name on the left, menu button on the right */
+  .masthead { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+  .masthead nav { align-items: center; justify-content: space-between; padding-top: 4px; padding-bottom: 4px; }
+  .masthead a { font-size: 17px; }
+  .masthead .site-name { padding: 10px 0; border: 0; }
+  .js .menu-button { display: block; width: 48px; height: 48px; margin-right: -13px; padding: 0; border: 0; background: none; color: var(--heading); cursor: pointer; }
+  .menu-button:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; border-radius: 6px; }
+  .menu-button i, .menu-button i::before, .menu-button i::after { display: block; width: 22px; height: 2px; border-radius: 1px; background: currentColor; }
+  .menu-button i { position: relative; margin: 0 auto; }
+  .menu-button i::before, .menu-button i::after { content: ""; position: absolute; left: 0; transition: transform .2s; }
+  .menu-button i::before { transform: translateY(-7px); }
+  .menu-button i::after { transform: translateY(7px); }
+  .menu-button[aria-expanded="true"] i { background: none; }
+  .menu-button[aria-expanded="true"] i::before { background: var(--heading); transform: rotate(45deg); }
+  .menu-button[aria-expanded="true"] i::after { background: var(--heading); transform: rotate(-45deg); }
+
+  /* The open menu lies over the page, one link per row */
+  .js .masthead ul { display: none; }
+  .js .menu-button[aria-expanded="true"] + ul {
+    display: block;
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100vh - 57px); overflow-y: auto;
+    padding: 4px max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgb(0 0 0 / .08);
+  }
+  .masthead li a, .masthead li a[aria-current] { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .masthead li:last-child a { border-bottom: 0; }
+  .masthead li a[aria-current] { color: var(--link); font-weight: 600; }
+
+  /* Photo beside the name, then one even row of contact links */
   .profile { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; align-items: center; }
   .profile > div { display: contents; }
   .profile img { width: 84px; height: 84px; margin: 0; grid-row: 1 / 3; }
-  .profile .name { align-self: end; }
-  .profile .role { align-self: start; }
-  .profile ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 14px; }
-  .profile li { padding: 0 0 0 24px; }
-  .profile li, .profile li a { display: flex; align-items: center; min-height: 40px; }
-  .profile .icon, .profile li a .icon { top: calc(50% - 8px); }
+  .profile .name { align-self: end; font-size: 20px; }
+  .profile .role { margin-top: 2px; align-self: start; }
+  .profile ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; padding: 10px 0; border: solid var(--line); border-width: 1px 0; }
+  .profile .place, .profile .wide { display: none; }
+  .profile li { padding: 0; }
+  .profile li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 52px; font-size: 12.5px; line-height: 1; color: var(--muted); }
+  .profile li a .icon { position: static; width: 20px; height: 20px; color: var(--ink); }
 
   /* Inner pages lead with their content; the profile follows it */
-  .inner .profile { order: 2; border-top: 1px solid var(--line); padding-top: 24px; }
+  .inner .profile { order: 2; border-top: 1px solid var(--line); padding-top: 28px; }
+  .inner .profile ul { border-bottom: 0; padding-bottom: 0; }
 }
-@media (max-width: 350px) {
-  .masthead ul { column-gap: 12px; }
-  .masthead li a { font-size: 14.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-button i::before, .menu-button i::after { transition: none; }
+}
+
+/* Phones held sideways: everything in the sidebar fits on the short screen */
+@media (max-height: 500px) and (min-width: 701px) {
+  .masthead nav { padding-top: 6px; padding-bottom: 6px; }
+  .columns { padding-top: 24px; }
+  .profile img { width: 84px; height: 84px; margin-bottom: 10px; }
+  .profile .place, .profile .wide { display: none; }
+  .profile ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
 }
 @media (max-width: 480px) {
   .rows > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #646c74; --link: #1b6f8f; }
-  .masthead ul, .skip { display: none; }
+  .masthead ul, .menu-button, .skip { display: none !important; }
 }

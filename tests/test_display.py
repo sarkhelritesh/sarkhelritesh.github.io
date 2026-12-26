@@ -90,14 +90,15 @@ def test_nothing_overflows_sideways(open_page, screen, theme):
 @every_theme
 @every_screen
 def test_text_is_readable(open_page, screen, theme):
-    """WCAG AA asks for a contrast of at least 4.5 to 1, and phones need 14px or larger."""
+    """WCAG AA asks for a contrast of at least 4.5 to 1, and phones need 14px or larger.
+    Only the captions under the contact icons may be smaller."""
     for path in PAGES:
         page = open_page(screen, theme, path)
         low = [t for t in page.evaluate(CONTRAST, "h1,h2,p,li,dt,dd,a,strong,em,figcaption,summary,.muted,footer .wrap")
                if t["ratio"] < 4.5]
         assert not low, f"{path}: {low[:5]}"
         sizes = page.evaluate("""() => [...document.querySelectorAll('p,li,a,dt,dd,figcaption')]
-          .filter(e => e.offsetParent).map(e => parseFloat(getComputedStyle(e).fontSize))""")
+          .filter(e => e.offsetParent && !e.matches('.profile li a')).map(e => parseFloat(getComputedStyle(e).fontSize))""")
         assert min(sizes) >= 14, f"{path}: smallest text is {min(sizes)}px"
 
 
@@ -113,13 +114,22 @@ def test_background_follows_theme(open_page, screen, theme):
 @every_theme
 @every_screen
 def test_menu(open_page, screen, theme):
-    """The menu is complete, marks the current page, and stays on one line (two on phones)."""
+    """The menu is complete and marks the current page. It sits on one line beside the name,
+    or behind a menu button on phones, where it lists one link per row."""
     for path in PAGES:
         page = open_page(screen, theme, path)
         links = page.locator(".masthead li a")
         assert links.count() == len([p for p in INNER if p.count("/") == 2]), path
+        button, menu = page.locator(".menu-button"), page.locator(".masthead ul")
+        if screen.width <= PHONE_MAX:
+            assert page.locator(".masthead").bounding_box()["height"] <= 64, f"{path}: the bar is too tall"
+            assert not menu.is_visible(), f"{path}: the menu should start closed"
+            button.click()
+            assert menu.is_visible() and button.get_attribute("aria-expanded") == "true"
+        else:
+            assert not button.is_visible(), path
         tops = page.evaluate("[...new Set([...document.querySelectorAll('.masthead li')].map(e => Math.round(e.getBoundingClientRect().top)))]")
-        assert len(tops) <= (2 if screen.width <= PHONE_MAX else 1), f"{path}: menu takes {len(tops)} lines"
+        assert len(tops) == (links.count() if screen.width <= PHONE_MAX else 1), f"{path}: menu takes {len(tops)} lines"
         if screen.width > PHONE_MAX:
             name, menu = (page.locator(s).bounding_box() for s in (".site-name", ".masthead ul"))
             assert menu["y"] < name["y"] + name["height"], f"{path}: the menu dropped below the name"
@@ -136,8 +146,11 @@ def test_menu(open_page, screen, theme):
 @pytest.mark.parametrize("screen", [s for s in SCREENS if s.touch], ids=lambda s: s.name)
 def test_links_are_easy_to_tap(open_page, screen, theme):
     for path in PAGES:
-        small = open_page(screen, theme, path).evaluate(
-            """() => [...document.querySelectorAll('.masthead li a, .profile a, .more a')]
+        page = open_page(screen, theme, path)
+        if screen.width <= PHONE_MAX:
+            page.locator(".menu-button").click()
+        small = page.evaluate(
+            """() => [...document.querySelectorAll('.masthead li a, .menu-button, .profile a, .more a')]
               .filter(e => e.offsetParent && e.getBoundingClientRect().height < 40)
               .map(e => e.textContent.trim() + ' ' + e.getBoundingClientRect().height)""")
         assert not small, f"{path}: {small}"
@@ -152,13 +165,31 @@ def test_profile_position(open_page, screen, theme):
         page = open_page(screen, theme, path)
         profile = page.locator(".profile").bounding_box()
         main = page.locator("main").bounding_box()
+        if screen.height <= 500:
+            last = page.locator(".profile li a").last.bounding_box()
+            assert last["y"] + last["height"] <= screen.height, f"{path}: contact links are cut off in landscape"
         if screen.width > PHONE_MAX:
             assert profile["x"] + profile["width"] <= main["x"], path
         elif path == "/":
-            assert profile["y"] < main["y"], path
+            assert profile["y"] < main["y"] <= 360, f"{path}: content starts {main['y']}px down"
         else:
             assert main["y"] + main["height"] <= profile["y"], path
-            assert main["y"] < 260, f"{path}: content starts {main['y']}px down"
+            assert main["y"] < 120, f"{path}: content starts {main['y']}px down"
+
+
+@every_theme
+@pytest.mark.parametrize("screen", [s for s in SCREENS if s.width <= PHONE_MAX], ids=lambda s: s.name)
+def test_contact_icons_form_one_even_row(open_page, screen, theme):
+    for path in PAGES:
+        boxes = open_page(screen, theme, path).evaluate(
+            """() => [...document.querySelectorAll('.profile li a')].map(a => {
+                 const icon = a.querySelector('.icon').getBoundingClientRect(), text = a.querySelector('span').getBoundingClientRect();
+                 return { x: icon.x + icon.width / 2, y: Math.round(icon.y), left: text.left, right: text.right, below: text.top >= icon.bottom }; })""")
+        assert len(boxes) == 5 and len({b["y"] for b in boxes}) == 1, f"{path}: icons are not on one row"
+        gaps = [b["x"] - a["x"] for a, b in zip(boxes, boxes[1:])]
+        assert max(gaps) - min(gaps) < 2, f"{path}: uneven spacing {gaps}"
+        assert all(b["below"] for b in boxes), path
+        assert all(a["right"] + 3 < b["left"] for a, b in zip(boxes, boxes[1:])), f"{path}: labels touch"
 
 
 @every_theme
