@@ -1,0 +1,19 @@
+{%- comment -%} Visitor statistics. Only runs on the live site, so local copies and tests are never counted. {%- endcomment -%}
+<script>
+    if (location.origin === '{{ site.url }}') {
+      {%- if site.google_analytics and site.google_analytics != "" %}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+      gtag('js', new Date());
+      gtag('config', '{{ site.google_analytics }}');
+      (function (s) { s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}'; document.head.appendChild(s); })(document.createElement('script'));
+      {%- endif %}
+      {%- if site.microsoft_clarity and site.microsoft_clarity != "" %}
+      window.clarity = window.clarity || function () { (clarity.q = clarity.q || []).push(arguments); };
+      (function (s) { s.async = true; s.src = 'https://www.clarity.ms/tag/{{ site.microsoft_clarity }}'; document.head.appendChild(s); })(document.createElement('script'));
+      {%- endif %}
+    }
+  </script>
