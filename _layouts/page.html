@@ -83,7 +83,7 @@
       function still(on) {
         document.querySelectorAll('figure source, figure img').forEach(function (e) {
           var name = e.srcset ? 'srcset' : 'src';
-          e.setAttribute(name, e.getAttribute(name).replace('#still', '') + (on ? '#still' : ''));
+          e.setAttribute(name, e.getAttribute(name).replace(/(-still)?\.svg$/, on ? '-still.svg' : '.svg'));
         });
         pause.textContent = on ? 'Play animation' : 'Pause animation';
       }

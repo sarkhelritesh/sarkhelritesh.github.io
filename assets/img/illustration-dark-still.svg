@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{% capture still %}*{animation:none!important}.stacker,.cart{display:none}</style>{% endcapture %}{% capture svg %}{% include_relative illustration-dark.svg %}{% endcapture %}{{ svg | strip | replace: '</style>', still }}
