@@ -113,7 +113,7 @@ def test_contact_details_on_every_page(page):
         "Email": "mailto:ritesh@cse.iitkgp.ac.in",
         "Google Scholar": "https://scholar.google.com/citations?user=6FE__csAAAAJ&hl=en",
         "LinkedIn": "https://www.linkedin.com/in/ritesh-sarkhel-02525748/",
-        "GitHub": "https://github.com/sarkhelritesh",
+        "GitHub": "https://github.com/Jantram",
     }
     for path in paths():
         page.goto(path)

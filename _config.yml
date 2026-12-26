@@ -19,9 +19,10 @@ author:
   lab_url: https://jantram.github.io
   scholar: https://scholar.google.com/citations?user=6FE__csAAAAJ&hl=en
   linkedin: https://www.linkedin.com/in/ritesh-sarkhel-02525748/
-  github: https://github.com/sarkhelritesh
+  github: https://github.com/Jantram   # the lab's page; your own is under profiles below
   # Other pages about you. Search engines use these to connect them with this site.
   profiles:
+    - https://github.com/sarkhelritesh
     - https://www.iitkgp.ac.in/department/CS/faculty/cs-WmNIMVVCZ1VpdWltMktWUno2YUJhdz09
     - https://dblp.org/pid/167/6748.html
     - https://www.semanticscholar.org/author/Ritesh-Sarkhel/3245784

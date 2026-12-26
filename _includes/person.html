@@ -43,7 +43,7 @@
       "affiliation": { "@type": "ResearchOrganization", "@id": {{ a.lab_url | append: "/#organization" | jsonify }}, "name": {{ a.lab_name | jsonify }}, "url": {{ a.lab_url | jsonify }} },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "The Ohio State University", "url": "https://www.osu.edu/" },
       "knowsAbout": ["Agentic AI", "Large language models", "Natural language processing", "Applied machine learning", "Information extraction", "Multimodal data mining"],
-      "sameAs": {{ a.profiles | push: a.scholar | push: a.linkedin | push: a.github | jsonify }}
+      "sameAs": {{ a.profiles | push: a.scholar | push: a.linkedin | jsonify }}
     }
   ]
 }
