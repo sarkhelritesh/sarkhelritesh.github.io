@@ -1,6 +1,6 @@
 ---
 title: Service
-description: "Academic service by Ritesh Sarkhel, IIT Kharagpur: program committees for KDD, ECAI, ICDE, SIGMOD, EMNLP and ACL, and journal reviewing."
+description: "Academic service by Ritesh Sarkhel, IIT Kharagpur: program committees for KDD, ECAI, ICDE, SIGMOD, EMNLP and ACL, and event organizing and judging."
 permalink: /service/
 ---
 ## Program committees
@@ -14,11 +14,6 @@ permalink: /service/
 - **2023:** Conference on Empirical Methods in Natural Language Processing (EMNLP), Speech and Multimodality track and Summarization track
 - **2023:** Annual Meeting of the Association for Computational Linguistics (ACL), Language Grounding to Vision, Robotics, and Beyond track
 - **2022:** Conference on Empirical Methods in Natural Language Processing (EMNLP), Unsupervised and Weakly-Supervised Methods in NLP track
-
-## Reviewing
-
-- **Journals:** IEEE Transactions on Multimedia, IEEE Transactions on Visualization and Computer Graphics, Neurocomputing, Soft Computing
-- **Conferences:** External reviewer for SIGMOD and The Web Conference
 
 ## Organizing and judging
 
