@@ -17,11 +17,3 @@
     - name: Programming and Data Structures Laboratory
       code: CS19003
       note: with Prof. Ayan Chaudhury
-
-- term: Teaching assistantships
-  courses:
-    - name: Systems II
-      code: CSE 2431
-      note: The Ohio State University, 2016–2017
-    - name: Introduction to Systems Programming II
-      note: Jadavpur University, 2014–2016
