@@ -5,8 +5,10 @@
 - term: Spring 2027 (upcoming), IIT Kharagpur
   courses:
     - name: Advanced Machine Learning
+      code: CS60073
       syllabus: /courses/spring-2027/advanced-machine-learning/
     - name: Introduction to Agentic AI
+      code: CS60207
       syllabus: /courses/spring-2027/introduction-to-agentic-ai/
 
 - term: Autumn 2026, IIT Kharagpur
