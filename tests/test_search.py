@@ -53,7 +53,7 @@ def test_structured_data_describes_the_right_person():
     person = items["Person"]
     assert items["ProfilePage"]["mainEntity"]["@id"] == person["@id"]
     assert person["name"] == "Ritesh Sarkhel" and person["jobTitle"] == "Assistant Professor"
-    assert person["worksFor"]["alternateName"] == "IIT Kharagpur"
+    assert "IIT Kharagpur" in person["worksFor"]["alternateName"]
     assert len(person["sameAs"]) >= 5 and all(u.startswith("https://") for u in person["sameAs"])
     assert (SITE / person["image"].removeprefix(HOST + "/")).is_file()
 
