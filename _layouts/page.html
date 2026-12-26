@@ -47,7 +47,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="masthead">
     <nav class="wrap" aria-label="Main">
-      <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}{% include icon-home.svg %}<span class="sr">, home</span></a>
+      <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% elsif page.section == "/" %} aria-current="true"{% endif %}>{{ site.title }}{% include icon-home.svg %}<span class="sr">, home</span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
       <ul id="menu">
         {%- for item in site.nav %}

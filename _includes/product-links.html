@@ -1,0 +1,10 @@
+{%- assign links = include.links -%}
+{%- assign groups = "reading|From the tech blogs,launch|Official videos,creators|From tech creators" | split: "," -%}
+{%- for g in groups %}{% assign part = g | split: "|" %}{% assign key = part[0] %}
+<h2>{{ part[1] }}</h2>
+<ul>
+{%- for l in links[key] %}
+  <li><a href="{{ l.url }}">{{ l.title }}</a><br><span class="muted">{{ l.note }}</span></li>
+{%- endfor %}
+</ul>
+{%- endfor %}

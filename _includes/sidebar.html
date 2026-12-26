@@ -1,17 +1,17 @@
 {%- assign a = site.author -%}
+{%- assign role = a.role | split: ", " -%}
 <aside class="profile" aria-label="Profile">
-  <img src="{{ a.photo | relative_url }}" alt="{{ a.name }}, {{ a.role }}" width="170" height="170">
+  <img src="{{ a.photo | relative_url }}" alt="{{ a.name }}, {{ a.role }}" width="150" height="150">
   <div>
     {% if page.url == "/" %}<h1 class="name">{{ a.name }}</h1>{% else %}<p class="name">{{ a.name }}</p>{% endif %}
-    <p class="role">{{ a.role }}</p>
+    <p class="role">{{ role[0] }}<span class="narrow">, {{ role[1] }}</span></p>
+    <p class="role place">{{ a.department }}<br>{{ a.location }}</p>
     <ul>
-      <li class="place">{% include icon-location.svg %}{{ a.location }}</li>
-      <li class="place">{% include icon-building.svg %}{{ a.department }}</li>
-      <li><a href="{{ a.lab_url }}">{% include icon-lab.svg %}<span>{{ a.lab_name }}<span class="wide"> research group</span></span></a></li>
-      <li><a href="mailto:{{ a.email }}">{% include icon-email.svg %}<span>Email</span></a></li>
-      <li><a href="{{ a.scholar | escape }}">{% include icon-scholar.svg %}<span><span class="wide">Google </span>Scholar</span></a></li>
-      <li><a href="{{ a.linkedin }}">{% include icon-linkedin.svg %}<span>LinkedIn</span></a></li>
-      <li><a href="{{ a.github }}">{% include icon-github.svg %}<span>GitHub</span></a></li>
+      <li class="lab"><a href="{{ a.lab_url }}">{% include icon-lab.svg %}<span>{{ a.lab_name }}<span class="wide"> research group</span></span></a></li>
+      <li><a href="mailto:{{ a.email }}" title="Email">{% include icon-email.svg %}<span>Email</span></a></li>
+      <li><a href="{{ a.scholar | escape }}" title="Google Scholar">{% include icon-scholar.svg %}<span><span class="wide">Google </span>Scholar</span></a></li>
+      <li><a href="{{ a.linkedin }}" title="LinkedIn">{% include icon-linkedin.svg %}<span>LinkedIn</span></a></li>
+      <li><a href="{{ a.github }}" title="GitHub">{% include icon-github.svg %}<span>GitHub</span></a></li>
     </ul>
   </div>
 </aside>

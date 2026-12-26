@@ -10,6 +10,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Courses | `_data/courses.yml` (newest first) |
 | Software | `_data/software.yml` (newest first) |
 | Blogs | `_data/blogs.yml` (newest first) |
+| Rufus and Alexa+ pages | `rufus.md`, `alexa-plus.md`; their links are in `_data/products.yml` |
 | Syllabus pages | the files in `syllabi/` |
 | News, projects, talks, service | the `.md` file with that name |
 | Visitor statistics | `google_analytics` and `microsoft_clarity` in `_config.yml` |

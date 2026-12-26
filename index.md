@@ -5,7 +5,7 @@ permalink: /
 ---
 I am an Assistant Professor in the Department of Computer Science and Engineering at IIT Kharagpur, where I direct [Jantram](https://jantram.github.io), a research group focused on agentic AI and applied machine learning. I build cognitive systems that gather domain-specific insights from heterogeneous sources, reason over complex inputs, and improve the efficiency of humans-in-the-loop autonomous systems.
 
-- **Industry:** Before IIT Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship Rufus, the conversational shopping experience on Amazon Search, and Alexa+.
+- **Industry:** Before IIT Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship [Rufus](/rufus/), the conversational shopping experience on Amazon Search, and [Alexa+](/alexa-plus/).
 - **Research:** My work has appeared at ICLR, NeurIPS, EMNLP (Findings), VLDB, SIGMOD, IJCAI and COLING, and in Pattern Recognition. See my [selected publications](/publications/).
 - **Education:** Ph.D. in Computer Science and Engineering from The Ohio State University, where I worked with [Arnab Nandi](http://arnab.org).
 

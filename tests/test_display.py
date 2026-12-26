@@ -36,6 +36,7 @@ PAGES = sorted(
 )
 PAGES = [re.sub("/+", "/", p) for p in PAGES]
 INNER = [p for p in PAGES if p != "/"]
+HOME_SECTION = ["/", "/rufus/", "/alexa-plus/"]  # reached from the home page, not the menu
 
 every_screen = pytest.mark.parametrize("screen", SCREENS, ids=lambda s: s.name)
 every_theme = pytest.mark.parametrize("theme", THEMES)
@@ -119,7 +120,7 @@ def test_menu(open_page, screen, theme):
     for path in PAGES:
         page = open_page(screen, theme, path)
         links = page.locator(".masthead li a")
-        assert links.count() == len([p for p in INNER if p.count("/") == 2]), path
+        assert links.count() == len([p for p in INNER if p.count("/") == 2 and p not in HOME_SECTION]), path
         button, menu = page.locator(".menu-button"), page.locator(".masthead ul")
         if screen.width <= PHONE_MAX:
             assert page.locator(".masthead").bounding_box()["height"] <= 64, f"{path}: the bar is too tall"
@@ -134,8 +135,8 @@ def test_menu(open_page, screen, theme):
             name, menu = (page.locator(s).bounding_box() for s in (".site-name", ".masthead ul"))
             assert menu["y"] < name["y"] + name["height"], f"{path}: the menu dropped below the name"
         current = page.locator(".masthead li a[aria-current]")
-        if path == "/":
-            assert page.locator(".site-name[aria-current=page]").count() == 1
+        if path in HOME_SECTION:
+            assert page.locator(".site-name[aria-current]").count() == 1 and current.count() == 0, path
         else:
             assert current.count() == 1, path
             assert path.startswith(current.get_attribute("href")), path
@@ -190,6 +191,18 @@ def test_contact_icons_form_one_even_row(open_page, screen, theme):
         assert max(gaps) - min(gaps) < 2, f"{path}: uneven spacing {gaps}"
         assert all(b["below"] for b in boxes), path
         assert all(a["right"] + 3 < b["left"] for a, b in zip(boxes, boxes[1:])), f"{path}: labels touch"
+
+
+@every_theme
+@pytest.mark.parametrize("screen", [s for s in SCREENS if s.width > PHONE_MAX], ids=lambda s: s.name)
+def test_side_panel_is_compact(open_page, screen, theme):
+    """Four contact icons on one row, each named on hover, and nothing spilling out of the panel."""
+    page = open_page(screen, theme, "/")
+    icons = page.locator(".profile li:not(.lab) a").evaluate_all(
+        "els => els.map(e => ({ y: Math.round(e.getBoundingClientRect().y), name: e.title }))")
+    assert [i["name"] for i in icons] == ["Email", "Google Scholar", "LinkedIn", "GitHub"]
+    assert len({i["y"] for i in icons}) == 1, icons
+    assert page.evaluate("(p => p.scrollWidth <= p.clientWidth)(document.querySelector('.profile'))")
 
 
 @every_theme

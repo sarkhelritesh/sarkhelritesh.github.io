@@ -1,0 +1,71 @@
+# Links on the Rufus and Alexa+ pages. Each entry needs a title, url and note.
+
+rufus:
+  reading:
+    - title: "The technology behind Amazon’s GenAI-powered shopping assistant, Rufus"
+      url: https://www.amazon.science/blog/the-technology-behind-amazons-genai-powered-shopping-assistant-rufus
+      note: Amazon Science, October 2024
+    - title: "How Rufus scales conversational shopping experiences to millions of Amazon customers with Amazon Bedrock"
+      url: https://aws.amazon.com/blogs/machine-learning/how-rufus-scales-conversational-shopping-experiences-to-millions-of-amazon-customers-with-amazon-bedrock/
+      note: AWS Machine Learning Blog, November 2025
+    - title: "How Amazon scaled Rufus by building multi-node inference using AWS Trainium chips and vLLM"
+      url: https://aws.amazon.com/blogs/machine-learning/how-amazon-scaled-rufus-by-building-multi-node-inference-using-aws-trainium-chips-and-vllm/
+      note: AWS Machine Learning Blog, August 2025
+    - title: "How Rufus doubled their inference speed and handled Prime Day traffic with AWS AI chips and parallel decoding"
+      url: https://aws.amazon.com/blogs/machine-learning/how-rufus-doubled-their-inference-speed-and-handled-prime-day-traffic-with-aws-ai-chips-and-parallel-decoding/
+      note: AWS Machine Learning Blog, May 2025
+    - title: "Scaling Rufus, the Amazon generative AI-powered conversational shopping assistant with over 80,000 AWS Inferentia and AWS Trainium chips, for Prime Day"
+      url: https://aws.amazon.com/blogs/machine-learning/scaling-rufus-the-amazon-generative-ai-powered-conversational-shopping-assistant-with-over-80000-aws-inferentia-and-aws-trainium-chips-for-prime-day/
+      note: AWS Machine Learning Blog, October 2024
+  launch:
+    - title: "Amazon announces Rufus, a new generative AI-powered conversational shopping experience"
+      url: https://www.youtube.com/watch?v=uXkDMBNCoFo
+      note: Amazon News, February 2024, 1 min
+    - title: "Meet your AI shopping assistant: Alexa for Shopping"
+      url: https://www.youtube.com/watch?v=RUC3t0eLI9o
+      note: Amazon News, August 2026, 39 min
+  creators:
+    - title: "Alexa for Shopping in 2026: Amazon’s AI Assistant (Formerly Rufus), Explained"
+      url: https://www.youtube.com/watch?v=2biEi0exTCM
+      note: JXP AI, November 2026, 7 min
+    - title: "Amazon Rufus Update Just Got Smarter: From Chatty to Agentic"
+      url: https://www.youtube.com/watch?v=ll615oC6ops
+      note: My Amazon Guy, August 2025, 11 min
+
+alexa_plus:
+  reading:
+    - title: "How Amazon rebuilt Alexa with generative AI"
+      url: https://www.aboutamazon.com/news/devices/new-alexa-tech-generative-artificial-intelligence
+      note: About Amazon, February 2025
+    - title: "From demo to production: Generative search lessons from Alexa+"
+      url: https://www.amazon.science/publications/from-demo-to-production-generative-search-lessons-from-alexa
+      note: Amazon Science, paper at CIKM 2026
+    - title: "Alexa+ launches new ways to build experiences"
+      url: https://developer.amazon.com/alexaplus/blogs/2026/07/alexa-plus-new-ways-to-build-experiences
+      note: Alexa developer blog, July 2026
+    - title: "Rebuilding Alexa: How Amazon is mixing models, agents and browser-use for smarter AI"
+      url: https://venturebeat.com/ai/rebuilding-alexa-how-amazon-is-mixing-models-agents-and-browser-use-for-smarter-ai
+      note: VentureBeat, February 2025
+  launch:
+    - title: "Meet Alexa+, our next-generation AI assistant"
+      url: https://www.youtube.com/watch?v=DeHX99wycug
+      note: Amazon, February 2025, 1 min
+    - title: "Meet the new Alexa"
+      url: https://www.youtube.com/watch?v=YYbAJ2nh25M
+      note: Amazon Alexa, February 2025, 1 min
+  creators:
+    - title: "Did Alexa Just Get Way Smarter?"
+      url: https://www.youtube.com/watch?v=ZuuaeoHa2tc
+      note: Waveform, the MKBHD podcast, March 2025, 12 min
+    - title: "Alexa+ Is Now Available to All Subscribers in the US"
+      url: https://www.youtube.com/watch?v=1x6sTAWcIvg
+      note: Tech With Brett, February 2026, 21 min
+    - title: "Amazon’s terrifying master plan with Alexa+"
+      url: https://www.youtube.com/watch?v=-rCHlpFG7Xk
+      note: Smart Home Solver, March 2025, 8 min
+    - title: "Alexa+: everything you need to know"
+      url: https://www.youtube.com/watch?v=Zg7-_Ybi2QQ
+      note: TechRadar, March 2025, 6 min
+    - title: "The many pluses and minuses of Alexa Plus"
+      url: https://www.youtube.com/watch?v=AhHB6eLlQ_8
+      note: The Verge, October 2026, 37 min
