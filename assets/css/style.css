@@ -59,7 +59,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .columns { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 56px; }
 .profile { font-size: 15px; line-height: 1.45; }
 .profile img { display: block; width: 170px; height: 170px; border-radius: 50%; object-fit: cover; margin-bottom: 18px; }
-.profile p { margin: 0; }
+.profile p, .profile h1 { margin: 0; }
 .profile .name { font-size: 19px; font-weight: 700; color: var(--heading); }
 .profile .role { color: var(--muted); margin-top: 4px; }
 .profile ul { list-style: none; margin: 16px 0 0; padding: 0; }
@@ -73,6 +73,7 @@ main { max-width: 760px; overflow-wrap: break-word; }
 main h1, main h2 { color: var(--heading); line-height: 1.25; }
 main h1 { font-size: 29px; margin: 0 0 14px; }
 main h2 { font-size: 20px; margin: 38px 0 10px; }
+main h2.title { font-size: 29px; margin: 0 0 14px; }
 main p { margin: 0 0 16px; }
 main > ul { margin: 0 0 18px; padding-left: 22px; }
 main li { margin-bottom: 9px; }
@@ -133,7 +134,7 @@ footer .wrap { padding-top: 20px; padding-bottom: calc(28px + env(safe-area-inse
   body { font-size: 16px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; padding-bottom: 40px; }
   main { max-width: none; }
-  main h1 { font-size: 26px; }
+  main h1, main h2.title { font-size: 26px; }
 
   /* One slim bar: name on the left, menu button on the right */
   .masthead { position: sticky; top: 0; z-index: 2; background: var(--bg); }

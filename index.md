@@ -1,5 +1,6 @@
 ---
 title: About me
+description: "Ritesh Sarkhel is an Assistant Professor of Computer Science and Engineering at IIT Kharagpur. He directs Jantram, a research group working on agentic AI and applied machine learning."
 permalink: /
 ---
 I am an Assistant Professor in the Department of Computer Science and Engineering at IIT Kharagpur, where I direct [Jantram](https://jantram.github.io), a research group focused on agentic AI and applied machine learning. I build cognitive systems that gather domain-specific insights from heterogeneous sources, reason over complex inputs, and improve the efficiency of humans-in-the-loop autonomous systems.

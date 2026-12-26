@@ -1,5 +1,6 @@
 ---
 title: Selected publications
+description: "Selected publications by Ritesh Sarkhel on agentic AI, large language models and information extraction, at ICLR, EMNLP, NeurIPS, SIGDIAL and VLDB."
 permalink: /publications/
 ---
 For a more complete list, see my [Google Scholar profile]({{ site.author.scholar }}).

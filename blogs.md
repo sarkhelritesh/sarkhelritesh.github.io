@@ -1,5 +1,6 @@
 ---
 title: Blogs
+description: "Articles on AI agents by researchers at Jantram, the research group directed by Ritesh Sarkhel at IIT Kharagpur."
 permalink: /blogs/
 ---
 Articles by [Jantram](https://jantram.github.io) researchers that I have shared on [LinkedIn]({{ site.author.linkedin }}).

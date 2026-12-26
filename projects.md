@@ -1,5 +1,6 @@
 ---
 title: Projects
+description: "Research projects and resources by Ritesh Sarkhel at IIT Kharagpur, including an annotated bibliography on visually rich documents."
 permalink: /projects/
 ---
 Current research projects are on the [Jantram](https://jantram.github.io) site.

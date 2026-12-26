@@ -1,8 +1,8 @@
 {%- assign a = site.author -%}
 <aside class="profile" aria-label="Profile">
-  <img src="{{ a.photo | relative_url }}" alt="Portrait of {{ a.name }}" width="170" height="170">
+  <img src="{{ a.photo | relative_url }}" alt="{{ a.name }}, {{ a.role }}" width="170" height="170">
   <div>
-    <p class="name">{{ a.name }}</p>
+    {% if page.url == "/" %}<h1 class="name">{{ a.name }}</h1>{% else %}<p class="name">{{ a.name }}</p>{% endif %}
     <p class="role">{{ a.role }}</p>
     <ul>
       <li class="place">{% include icon-location.svg %}{{ a.location }}</li>

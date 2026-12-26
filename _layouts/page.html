@@ -8,19 +8,34 @@
   <meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
   {%- if page.url == "/" -%}
-    {%- assign full_title = site.title -%}
+    {%- capture full_title -%}{{ site.title }} | {{ site.author.role }}{%- endcapture -%}
   {%- else -%}
-    {%- assign full_title = page.title | append: " | " | append: site.title -%}
+    {%- capture full_title -%}{{ page.title }} | {{ site.title }}, IIT Kharagpur{%- endcapture -%}
   {%- endif %}
   {%- assign desc = page.description | default: site.description | strip %}
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ desc | escape }}">
+  <meta name="author" content="{{ site.author.name }}">
+  {%- if page.placeholder or page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  {%- endif %}
+  {%- if site.google_site_verification != "" and site.google_site_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {%- endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.url == "/" %}profile{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ full_title | escape }}">
   <meta property="og:description" content="{{ desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ site.author.photo | absolute_url }}">
+  <meta property="og:image:alt" content="{{ site.author.name }}, {{ site.author.role }}">
+  <meta name="twitter:card" content="summary">
+  {%- if page.url == "/" %}
+  {% include person.html %}
+  {%- endif %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
@@ -43,7 +58,7 @@
   <div class="wrap columns">
     {% include sidebar.html %}
     <main id="content">
-      <h1>{{ page.title }}</h1>
+      {% if page.url == "/" %}<h2 class="title">{{ page.title }}</h2>{% else %}<h1>{{ page.title }}</h1>{% endif %}
       {{ content }}
     </main>
   </div>

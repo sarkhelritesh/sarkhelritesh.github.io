@@ -1,5 +1,6 @@
 ---
 title: News
+description: "News from Ritesh Sarkhel, Assistant Professor at IIT Kharagpur: new papers, talks and software from his research group, Jantram."
 permalink: /news/
 ---
 - **October 2026:** Jantram released an open-source [MCP server for Durga Puja visitors in Kolkata](https://github.com/Jantram/kolkata-puja-mcp-server), built with research intern Aman Basu.

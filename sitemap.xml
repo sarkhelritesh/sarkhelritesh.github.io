@@ -1,0 +1,10 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign pages = site.pages | sort: "url" -%}
+{%- for p in pages %}{% assign last = p.url | slice: -1 %}{% if last == "/" and p.placeholder != true %}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+{%- endif %}{% endfor %}
+</urlset>

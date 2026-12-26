@@ -1,5 +1,6 @@
 ---
 title: Courses
+description: "Courses taught by Ritesh Sarkhel at IIT Kharagpur, including Advanced Machine Learning, Introduction to Agentic AI and Scalable Data Mining."
 permalink: /courses/
 ---
 {% for group in site.data.courses %}

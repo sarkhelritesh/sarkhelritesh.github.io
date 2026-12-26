@@ -1,5 +1,6 @@
 ---
 title: Talks
+description: "Talks by Ritesh Sarkhel, Assistant Professor at IIT Kharagpur, at Persistent Systems, The Ohio State University and other venues."
 permalink: /talks/
 ---
 - **2026:** Jantram's current direction and future roadmap, Persistent Systems headquarters, Pune, India

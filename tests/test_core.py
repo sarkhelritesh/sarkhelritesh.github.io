@@ -81,7 +81,7 @@ def test_name_and_home_icon_lead_home(page):
         page.goto("/blogs/")
         page.locator(target).click()
         page.wait_for_url(re.compile(r":\d+/$"))
-        assert page.locator("h1").inner_text() == "About me"
+        assert page.locator("h1").inner_text() == "Ritesh Sarkhel"
 
 
 def test_home_page_links_to_news_and_publications(page):

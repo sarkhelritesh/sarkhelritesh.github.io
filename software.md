@@ -1,5 +1,6 @@
 ---
 title: Software
+description: "Open-source software from Ritesh Sarkhel's research group, Jantram, at IIT Kharagpur, including the Kolkata Durga Puja MCP server."
 permalink: /software/
 ---
 {% for s in site.data.software %}
