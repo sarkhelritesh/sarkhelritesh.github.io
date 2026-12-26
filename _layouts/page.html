@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.url == "/" -%}
+    {%- assign full_title = site.title -%}
+  {%- else -%}
+    {%- assign full_title = page.title | append: " | " | append: site.title -%}
+  {%- endif %}
+  {%- assign desc = page.description | default: site.description | strip %}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ site.author.photo | absolute_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </header>
+  <div class="wrap columns">
+    {% include sidebar.html %}
+    <main id="content">
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+    </main>
+  </div>
+  <footer>
+    <div class="wrap">&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}</div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,36 @@
 ---
-# To change the default theme layout see: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: default
+title: About me
+permalink: /
 ---
+I am an Assistant Professor in the Department of Computer Science and Engineering at IIT Kharagpur, where I direct [Jantram](https://jantram.github.io), a research group focused on agentic AI and applied machine learning. I build cognitive systems that gather domain-specific insights from heterogeneous sources, reason over complex inputs, and improve the efficiency of humans-in-the-loop autonomous systems.
+
+- **Industry:** Before IIT Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship Rufus, the conversational shopping experience on Amazon Search, and Alexa+.
+- **Research:** My work has appeared at ICLR, NeurIPS, EMNLP (Findings), VLDB, SIGMOD, IJCAI and COLING, and in Pattern Recognition. See my [publications](/publications/).
+- **Education:** Ph.D. in Computer Science and Engineering from The Ohio State University, where I worked with [Arnab Nandi](http://arnab.org).
+
+## Recent highlights
+
+- **May 2026:** Presented Jantram's current direction and future roadmap at the headquarters of Persistent Systems in Pune.
+- **April 2026:** Joined IIT Kharagpur as an Assistant Professor.
+- **2026:** Our paper on [multimodal policy internalization for conversational agents](https://doi.org/10.48550/arXiv.2510.09474) appeared at ICLR 2026.
+
+[More news](/news/)
+
+## Appointments
+
+<dl class="rows">
+  <div><dt>2026&ndash;now</dt><dd>Assistant Professor, IIT Kharagpur</dd></div>
+  <div><dt>2023&ndash;2026</dt><dd>Applied Scientist II, Amazon, Seattle</dd></div>
+  <div><dt>2017&ndash;2022</dt><dd>Graduate Research Associate, The Ohio State University</dd></div>
+  <div><dt>Fall 2021</dt><dd>Research Intern, Google AI. Scaled up document intelligence with the Cloud AI team</dd></div>
+  <div><dt>Summer 2021</dt><dd>Research Intern, Amazon Science. Scalable named entity extraction from semi-structured websites, advised by Xin Luna Dong</dd></div>
+  <div><dt>2012&ndash;2014</dt><dd>Software Engineer, Samsung Research Institute, Noida. Founding member of the accessibility research and development group</dd></div>
+</dl>
+
+## Education
+
+<dl class="rows">
+  <div><dt>2016&ndash;2022</dt><dd>Ph.D. in Computer Science and Engineering, The Ohio State University<br><span class="muted">Committee: Arnab Nandi, Srinivasan Parthasarathy, Eric Fosler-Lussier</span></dd></div>
+  <div><dt>2014&ndash;2016</dt><dd>Master&rsquo;s in Computer Science and Engineering, Jadavpur University</dd></div>
+  <div><dt>2008&ndash;2012</dt><dd>Bachelor&rsquo;s in Computer Science and Engineering, Jadavpur University</dd></div>
+</dl>

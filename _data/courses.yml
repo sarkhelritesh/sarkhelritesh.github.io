@@ -1,0 +1,27 @@
+# Courses page. The newest term goes first.
+# To add a term, copy this block to the top and remove the # signs:
+#
+# - term: "Upcoming: Spring 2027"
+#   courses:
+#     - name: Course name
+#       code: CS00000            # optional
+#       url: https://...         # optional, link to the course page
+#       note: with Prof. Name    # optional
+
+- term: Autumn 2026, IIT Kharagpur
+  courses:
+    - name: Scalable Data Mining
+      code: CS60021
+      url: https://dchakravorty2000.github.io/Scalable_Data_Mining_CS60021_2026/
+      note: with Prof. Sourangshu Bhattacharya
+    - name: Programming and Data Structures Laboratory
+      code: CS19003
+      note: with Prof. Ayan Chaudhury
+
+- term: Teaching assistantships
+  courses:
+    - name: Systems II
+      code: CSE 2431
+      note: The Ohio State University, 2016–2017
+    - name: Introduction to Systems Programming II
+      note: Jadavpur University, 2014–2016

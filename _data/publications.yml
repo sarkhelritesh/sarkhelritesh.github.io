@@ -1,0 +1,133 @@
+# Publications page, newest first. Papers are grouped by year automatically.
+# Required: title, venue, year. Optional: authors, details, url, pdf, slides, summary.
+
+- title: Multimodal Policy Internalization for Conversational Agents
+  authors: Z. Wang, J. Liu, A. Fazel, R. Sarkhel, X. Fan, X. Li, C. Guo, H. Ji, R. Sarikaya
+  venue: International Conference on Learning Representations (ICLR)
+  year: 2026
+  url: https://doi.org/10.48550/arXiv.2510.09474
+  pdf: https://arxiv.org/pdf/2510.09474
+
+- title: Train a Unified Multimodal Data Quality Classifier with Synthetic Data
+  authors: W. Wang, R. Lin, S. Li, C. Lockard, R. Sarkhel, S. Lokegaonkar, J. Shang, X. Yan, N. Zalmout, X. Li
+  venue: Findings of the Association for Computational Linguistics (EMNLP)
+  year: 2025
+  url: https://doi.org/10.18653/v1/2025.findings-emnlp.104
+  pdf: https://aclanthology.org/2025.findings-emnlp.104.pdf
+
+- title: "DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities"
+  authors: J. Y. Lee, H. Bonab, N. Zalmout, M. Zeng, S. Lokegaonkar, C. Lockard, B. Huang, R. Sarkhel, H. Wang
+  venue: Annual Meeting of the Special Interest Group on Discourse and Dialogue (SIGDIAL)
+  year: 2025
+  url: https://aclanthology.org/2025.sigdial-1.53/
+  pdf: https://aclanthology.org/2025.sigdial-1.53.pdf
+
+- title: "Shopping MMLU: A Massive Multi-Task Online Shopping Benchmark for Large Language Models"
+  authors: Y. Jin, Z. Li, C. Zhang, T. Cao, Y. Gao, P. Jayarao, M. Li, X. Liu, R. Sarkhel, X. Tang, et al.
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  details: Datasets and Benchmarks Track
+  year: 2024
+  url: http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html
+  pdf: https://proceedings.neurips.cc/paper_files/paper/2024/file/2049d75dd13db049897562bcf7d59da8-Paper-Datasets_and_Benchmarks_Track.pdf
+
+- title: Multi-Task Online Shopping Challenge for LLMs
+  venue: KDD Cup
+  year: 2024
+  url: https://amazon-kddcup24.github.io/
+
+- title: Self-Training for Label-Efficient Information Extraction from Semi-Structured Web-Pages
+  authors: R. Sarkhel, B. Huang, C. Lockard, P. Shiralkar
+  venue: International Conference on Very Large Data Bases (VLDB)
+  year: 2023
+  url: https://www.amazon.science/publications/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages
+  pdf: https://cdn.amazon.science/af/a7/d5ca2fc54780a9a615bebdc9bf67/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages.pdf
+
+- title: "Quill: A Declarative Approach for Accelerating Augmented Reality Application Development"
+  authors: C. Burley, R. Sarkhel, A. Nandi
+  venue: Bulletin of the IEEE Technical Committee on Data Engineering
+  details: 45(3)
+  year: 2022
+  pdf: http://sites.computer.org/debull/A22sept/p82.pdf
+
+- title: Improving Information Extraction from Visually Rich Documents using Visual Span Representations
+  authors: R. Sarkhel, A. Nandi
+  venue: International Conference on Very Large Data Bases (VLDB)
+  year: 2021
+  pdf: /papers/V2_EWR_VLDB.pdf
+  slides: /slides/ewr_vldb_PPT.pdf
+  summary: >-
+    A visually rich document refers to a document where visual features play an important role in its semantics.
+    We investigate whether incorporating domain-specific knowledge to encode the context of a visual span helps
+    the downstream performance of an information extraction task. Our results show that context representation
+    learned using a multimodal bi-LSTM network improves end-to-end performance on four separate tasks.
+
+- title: Two-phase Dynamic Routing for Micro and Macro-level Equivariance in Multi-Column Capsule Networks
+  authors: B. Mandal, R. Sarkhel, S. Ghosh, N. Das, M. Nasipuri
+  venue: Pattern Recognition
+  details: 109, 107595
+  year: 2021
+  url: https://doi.org/10.1016/j.patcog.2020.107595
+
+- title: Interpretable Multi-headed Attention for Abstractive Summarization at Controllable Lengths
+  authors: R. Sarkhel, M. Keymanesh, A. Nandi, S. Parthasarathy
+  venue: International Conference on Computational Linguistics (COLING)
+  details: 6871–6882
+  year: 2020
+  pdf: /papers/MLS.pdf
+  summary: >-
+    We propose a supervised method for generating abstractive summaries within a user-specified length.
+    We develop a length-aware encoder-decoder network that constructs a representative summary by leveraging
+    an interpretable attention mechanism. We obtain strong results on two low-resource domains.
+
+- title: Deterministic Routing between Layout Abstractions for Multi-Scale Classification of Visually Rich Documents
+  authors: R. Sarkhel, A. Nandi
+  venue: International Joint Conference on Artificial Intelligence (IJCAI)
+  details: 3360–3366
+  year: 2019
+  pdf: /papers/ladderNet.pdf
+  slides: /slides/ladderNet_PPT.pdf
+  summary: >-
+    We propose a fast, multi-scale classifier for visually rich documents. For fast inference, we define an
+    attention-like operator that extracts visual features from a hierarchical abstraction defined for each
+    document. We obtain state-of-the-art results on multiple benchmark datasets.
+
+- title: Visual Segmentation for Information Extraction from Heterogeneous Visually Rich Documents
+  authors: R. Sarkhel, A. Nandi
+  venue: International Conference on Management of Data (SIGMOD)
+  details: 247–262
+  year: 2019
+  pdf: /papers/segment_Select.pdf
+  slides: /slides/segment_Select_PPT.pdf
+  summary: >-
+    We hypothesize that every visually rich document is composed of a set of isolated, semantically coherent
+    areas called logical blocks. We propose a divide-and-conquer approach for information extraction leveraging
+    this bag-of-logical-blocks representation. Our end-to-end workflow does not use any type- or
+    format-specific features, making it robust towards heterogeneous documents.
+
+- title: A K-Competitive Autoencoder for Aggression Detection in Social Media Text
+  authors: P. Maitra, R. Sarkhel
+  venue: Workshop on Trolling, Aggression and Cyberbullying (TRAC), co-located with COLING
+  details: 80–89
+  year: 2018
+  url: https://aclanthology.org/W18-4410/
+
+- title: "How Nurses Identify Hospitalized Patients on Their Personal Notes: Findings From Analyzing ‘Brains’ Headers with Multiple Raters"
+  authors: R. Sarkhel, J. Socha, A. Mount-Campbell, S. Moffatt-Bruce, S. Fernandez, K. Patel, A. Nandi, E. Patterson
+  venue: International Symposium on Human Factors and Ergonomics in Health Care
+  details: 7, 205–209
+  year: 2018
+  url: https://doi.org/10.1177/2327857918071045
+
+- title: A multi-scale deep quad tree based feature extraction method for the recognition of isolated handwritten characters of popular Indic scripts
+  authors: R. Sarkhel, N. Das, A. Das, M. Kundu, M. Nasipuri
+  venue: Pattern Recognition
+  details: 71, 78–93
+  year: 2017
+  url: https://doi.org/10.1016/j.patcog.2017.05.022
+
+- title: A multi-objective approach towards cost effective isolated handwritten Bangla character and digit recognition
+  authors: R. Sarkhel, N. Das, A. Saha, M. Nasipuri
+  venue: Pattern Recognition
+  details: 58, 172–189
+  year: 2016
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0031320316300437

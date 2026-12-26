@@ -1,0 +1,24 @@
+---
+title: Publications
+permalink: /publications/
+---
+A complete list is on [Google Scholar]({{ site.author.scholar }}).
+{% assign years = site.data.publications | group_by: "year" %}
+{% for y in years %}
+<h2>{{ y.name }}</h2>
+<ul class="pubs">
+{%- for p in y.items %}
+  <li>
+    {% assign link = p.url | default: p.pdf %}{% if link %}<a class="title" href="{{ link | relative_url | escape }}">{{ p.title }}</a>{% else %}<span class="title">{{ p.title }}</span>{% endif %}<br>
+    {% if p.authors %}{{ p.authors | replace: ". ", ".&nbsp;" | replace: "R.&nbsp;Sarkhel", "<strong>R.&nbsp;Sarkhel</strong>" }}<br>{% endif %}
+    <em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}
+    {%- if p.pdf or p.slides %}
+    <div class="more">{% if p.pdf %}<a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}{% if p.slides %}<a href="{{ p.slides | relative_url }}">Slides</a>{% endif %}</div>
+    {%- endif %}
+    {%- if p.summary %}
+    <details><summary>Summary</summary><p>{{ p.summary }}</p></details>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ul>
+{% endfor %}
