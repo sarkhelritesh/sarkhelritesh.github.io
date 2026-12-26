@@ -59,7 +59,9 @@ def test_google_gets_no_ad_data_and_no_cookies_in_europe(browser):
     assert ["config", GOOGLE] in queue
 
 
-def test_footer_tells_visitors(browser):
+def test_footer_tells_visitors():
+    """The footer says that the site uses cookies, without naming the services."""
     html = (SITE / "index.html").read_text(encoding="utf-8")
-    footer = html[html.index("<footer>"):]
-    assert ("Google Analytics" in footer) == bool(GOOGLE) and ("Microsoft Clarity" in footer) == bool(CLARITY)
+    footer = re.sub("<script.*", "", html[html.index("<footer>"):], flags=re.S)
+    assert ("cookies" in footer) == bool(GOOGLE or CLARITY)
+    assert "Google" not in footer and "Microsoft" not in footer and "Clarity" not in footer
