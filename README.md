@@ -10,6 +10,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Courses | `_data/courses.yml` (newest first) |
 | News, projects, talks, service, awards | the `.md` file with that name |
 | Photo | `assets/img/ritesh.jpg` (square) |
+| Home page illustration | `assets/img/illustration.svg` |
 | Colors and layout | `assets/css/style.css` |
 
 Icons: Font Awesome Free (CC BY 4.0).
