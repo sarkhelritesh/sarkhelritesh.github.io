@@ -4,6 +4,9 @@ permalink: /service/
 ---
 ## Program committees
 
+- **2027:** ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)
+- **2027:** European Conference on Artificial Intelligence (ECAI)
+- **2026:** IEEE International Conference on Data Engineering (ICDE)
 - **2025:** IEEE International Conference on Data Engineering (ICDE)
 - **2024:** International Conference on Management of Data (SIGMOD), Demonstration track
 - **2024:** IEEE International Conference on Data Engineering (ICDE)
