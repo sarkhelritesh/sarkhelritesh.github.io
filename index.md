@@ -27,9 +27,6 @@ I am an Assistant Professor in the Department of Computer Science and Engineerin
   <div><dt>2026&ndash;now</dt><dd>Assistant Professor, IIT Kharagpur</dd></div>
   <div><dt>2023&ndash;2026</dt><dd>Applied Scientist II, Amazon, Seattle</dd></div>
   <div><dt>2017&ndash;2022</dt><dd>Graduate Research Associate, The Ohio State University</dd></div>
-  <div><dt>Fall 2021</dt><dd>Research Intern, Google AI. Scaled up document intelligence with the Cloud AI team</dd></div>
-  <div><dt>Summer 2021</dt><dd>Research Intern, Amazon Science. Scalable named entity extraction from semi-structured websites, advised by Xin Luna Dong</dd></div>
-  <div><dt>2012&ndash;2014</dt><dd>Software Engineer, Samsung Research Institute, Noida. Founding member of the accessibility research and development group</dd></div>
 </dl>
 
 ## Education
