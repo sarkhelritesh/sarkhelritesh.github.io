@@ -1,12 +1,13 @@
 # Courses page. The newest term goes first.
-# To add a term, copy this block to the top and remove the # signs:
-#
-# - term: "Upcoming: Spring 2027"
-#   courses:
-#     - name: Course name
-#       code: CS00000            # optional
-#       url: https://...         # optional, link to the course page
-#       note: with Prof. Name    # optional
+# Each course needs a name. Optional: code, url (course page), syllabus, note.
+# Syllabus pages are in the syllabi folder.
+
+- term: Spring 2027 (upcoming), IIT Kharagpur
+  courses:
+    - name: Advanced Machine Learning
+      syllabus: /courses/spring-2027/advanced-machine-learning/
+    - name: Introduction to Agentic AI
+      syllabus: /courses/spring-2027/introduction-to-agentic-ai/
 
 - term: Autumn 2026, IIT Kharagpur
   courses:
