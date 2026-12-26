@@ -32,7 +32,7 @@ google_site_verification: "O8PCXG0dlQNp1y3crWnQBkhB3l9wB_pvq-TePe3Lzho"
 
 # Visitor statistics. Leave the quotes empty to turn one off.
 google_analytics: "G-9S8HS0LBT6"
-microsoft_clarity: ""   # project ID from clarity.microsoft.com > Settings > Overview
+microsoft_clarity: "zz677masbs"   # project ID from clarity.microsoft.com > Settings > Overview
 
 # Top menu, in order
 nav:
