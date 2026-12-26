@@ -14,25 +14,25 @@
 @keyframes carry{0%,8%{transform:translate(0,0)}45%,55%{transform:translate(512px,0)}92%,100%{transform:translate(0,0)}}
 .sun{transform-origin:640px 106px;animation:spin 60s linear infinite}
 .step{animation:step .5s ease-in-out infinite alternate}
-.water{animation:water 14s ease-in-out infinite}
-.can{animation:tilt 14s ease-in-out infinite}
-.drops{animation:drops 14s linear infinite}
-.flower{transform-origin:352px 292px;animation:grow 14s ease-in-out infinite}
-.stacker{animation:stacker 12s ease-in-out infinite}
-.held{animation:held 12s linear infinite}
-.placed{animation:placed 12s linear infinite}
-.cart{animation:cart 26s linear infinite}
+.water{animation:water 30s ease-in-out infinite}
+.can{animation:tilt 30s ease-in-out infinite}
+.drops{animation:drops 30s linear infinite}
+.flower{transform-origin:352px 292px;animation:grow 30s ease-in-out infinite}
+.stacker{animation:stacker 30s ease-in-out infinite}
+.held{animation:held 30s linear infinite}
+.placed{animation:placed 30s linear infinite}
+.cart{animation:cart 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes step{to{transform:translateY(-3px)}}
-@keyframes water{0%,6%,92%,100%{transform:translateX(-100px)}28%,70%{transform:none}}
-@keyframes tilt{0%,30%,68%,100%{transform:none}36%,62%{transform:rotate(24deg)}}
-@keyframes drops{0%,36%,63%,100%{opacity:0}39%,60%{opacity:1}}
-@keyframes grow{0%,38%,100%{transform:scale(.82)}62%,92%{transform:scale(1)}}
-@keyframes stacker{0%,5%,85%,100%{transform:translateX(110px)}38%,52%{transform:none}}
-@keyframes held{0%,45%{opacity:1}46%,97%{opacity:0}98%,100%{opacity:1}}
-@keyframes placed{0%,45%{opacity:0}46%,94%{opacity:1}98%,100%{opacity:0}}
-@keyframes cart{from{transform:translateX(440px)}to{transform:translateX(-190px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes water{0%,31%,100%{transform:translateX(-115px)}7%,24%{transform:none}}
+@keyframes tilt{0%,8%,24%,100%{transform:none}10%,22%{transform:rotate(24deg)}}
+@keyframes drops{0%,10%,22.5%,100%{opacity:0}11%,21%{opacity:1}}
+@keyframes grow{0%,11%,100%{transform:scale(.82)}22%,85%{transform:scale(1)}}
+@keyframes stacker{0%,33%,62%,100%{transform:translateX(112px)}43%,49%{transform:none}}
+@keyframes held{0%,46%{opacity:1}46.5%,98%{opacity:0}99%,100%{opacity:1}}
+@keyframes placed{0%,46%{opacity:0}46.5%,92%{opacity:1}98%,100%{opacity:0}}
+@keyframes cart{0%,64%{transform:translateX(730px)}98%,100%{transform:translateX(-180px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.stacker,.cart{display:none}}
 </style>
 <rect width="960" height="460" rx="12" fill="#f3f7f8"/>
 <!-- window -->
