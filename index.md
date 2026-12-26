@@ -9,6 +9,8 @@ My research is on systems that collect domain knowledge from many kinds of sourc
 
 Before Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship [Rufus](/rufus/), the shopping assistant in Amazon Search, and [Alexa+](/alexa-plus/). I did my Ph.D. at The Ohio State University with [Arnab Nandi](http://arnab.org).
 
+Interested in making AI agents more reliable? [Work with us](https://jantram.github.io/agentic-ai-reliability/) at Jantram.
+
 ## Recent news
 
 May 2026

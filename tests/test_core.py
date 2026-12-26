@@ -91,6 +91,12 @@ def test_home_page_links_to_news_and_publications(page):
         page.wait_for_url(f"**/{path}/")
 
 
+def test_home_page_invites_people_to_work_with_us(page):
+    page.goto("/")
+    link = page.locator("main").get_by_role("link", name="Work with us")
+    assert link.get_attribute("href") == "https://jantram.github.io/agentic-ai-reliability/"
+
+
 def test_keyboard_users_can_skip_the_menu(page):
     page.goto("/")
     page.locator(".skip").focus()
