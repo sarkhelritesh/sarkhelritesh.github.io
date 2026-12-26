@@ -1,0 +1,35 @@
+# Blogs page: articles shared on LinkedIn, newest month first.
+# To add one, put it at the top of its month, or start a new month block.
+
+- month: October 2026
+  posts:
+    - title: "An Open-Source MCP Server for Kolkata Durga Puja Festival: A UNESCO Intangible Cultural Heritage of Humanity"
+      author: Aman Basu
+      url: https://medium.com/@amanbasu20/an-open-source-mcp-server-for-kolkata-durga-puja-festival-a-unesco-intangible-cultural-heritage-of-652b481303d8
+
+- month: September 2026
+  posts:
+    - title: "Understanding Memory in AI Agents — Why an Agent Needs More Than a Bigger Context Window"
+      author: Ayushman Sarkar
+      url: https://medium.com/@ayushmansarkar123/understanding-memory-in-ai-agents-why-an-agent-needs-more-than-a-bigger-context-window-63f343c6d9ae
+    - title: "Part 2: Turns Out, This Changes Everything About How Agents Decide"
+      author: Shubham Gupta
+      url: https://medium.com/@aarushjais407/part-2-turns-out-this-changes-everything-about-how-agents-decide-cca3aee392f4
+
+- month: August 2026
+  posts:
+    - title: "AI Doesn’t Need to Fail 4,000 Times Anymore. Here’s Why."
+      author: Shubham Gupta
+      url: https://medium.com/@aarushjais407/ai-doesnt-need-to-fail-4-000-times-anymore-here-s-why-b9ad5a686305
+    - title: "Self-Playing Agents: How AI Learns by Practicing Against Itself"
+      author: Priyanshi Kumari
+      url: https://medium.com/@2305797/self-playing-agents-how-ai-learns-by-practicing-against-itself-79ac9955c31b
+
+- month: July 2026
+  posts:
+    - title: "Behind Every Smart AI Assistant Is a Team: Understanding Google’s A2A Protocol"
+      author: Brijesh Kumar
+      url: https://medium.com/@bk767042/behind-every-smart-ai-assistant-is-a-team-understanding-googles-a2a-protocol-0aba221d8ba6
+    - title: "We Taught AI Agents To Talk To Each Other And Forgot To Teach Them Stranger Danger"
+      author: Mohit Khalote
+      url: https://medium.com/@mohitkhalote68/we-taught-ai-agents-to-talk-to-each-other-and-forgot-to-teach-them-stranger-danger-6ba33abe6937
