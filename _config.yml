@@ -30,6 +30,8 @@ author:
 
 # Paste the code from Google Search Console between the quotes to verify the site
 google_site_verification: "O8PCXG0dlQNp1y3crWnQBkhB3l9wB_pvq-TePe3Lzho"
+# The same for Bing Webmaster Tools
+bing_site_verification: "C6BBC71A91ECCC54A39AE2FF6DB733B9"
 
 # Visitor statistics. Leave the quotes empty to turn one off.
 google_analytics: "G-9S8HS0LBT6"
