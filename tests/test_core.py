@@ -188,6 +188,14 @@ def test_service_is_grouped_by_year(page):
         assert len({round(n.bounding_box()["x"]) for n in names.all()}) == 1, "short names should line up"
 
 
+def test_news_is_grouped_by_year(page):
+    page.goto("/news/")
+    years = [int(y) for y in page.locator("main .years dt").all_inner_texts()]
+    assert years == sorted(set(years), reverse=True), "each year appears once, newest first"
+    assert all(text.strip() for text in page.locator("main .years dd").all_inner_texts())
+    assert "](" not in page.locator("main").inner_text(), "links should be links, not Markdown text"
+
+
 # ---- Search engines, sharing and safety ----
 
 def test_titles_and_descriptions(page):

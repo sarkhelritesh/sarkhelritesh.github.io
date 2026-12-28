@@ -3,7 +3,7 @@
   <div>
     <dt>{{ g.year }}</dt>
     {%- for i in g.items %}
-    <dd>{% if i.short %}<strong>{{ i.short }}</strong> {% endif %}<span>{{ i.name }}{% assign more = i.track | default: i.role %}{% if more %}<br><span class="muted">{{ more }}</span>{% endif %}</span></dd>
+    <dd>{% if i.short %}<strong>{{ i.short }}</strong> {% endif %}<span>{% if i.text %}{{ i.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% else %}{{ i.name }}{% endif %}{% assign more = i.track | default: i.role | default: i.month %}{% if more %}<br><span class="muted">{{ more }}</span>{% endif %}</span></dd>
     {%- endfor %}
   </div>
 {%- endfor %}
