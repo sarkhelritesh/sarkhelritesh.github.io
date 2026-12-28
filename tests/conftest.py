@@ -58,3 +58,22 @@ def contexts(browser):
     yield get
     for context in cache.values():
         context.close()
+
+
+@pytest.fixture(scope="session")
+def special_browser(browser):
+    """Browsers set up the way some visitors have them. Only Chromium can be started like this."""
+    if browser.browser_type.name != "chromium":
+        pytest.skip("needs Chromium")
+    options = {"text twice as large": {"args": ["--blink-settings=defaultFontSize=32"]},
+               "visible scrollbars": {"ignore_default_args": ["--hide-scrollbars"]}}  # as on Windows
+    running = {}
+
+    def get(kind):
+        if kind not in running:
+            running[kind] = browser.browser_type.launch(**options[kind])
+        return running[kind]
+
+    yield get
+    for b in running.values():
+        b.close()

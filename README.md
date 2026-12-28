@@ -10,10 +10,11 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Courses | `_data/courses.yml` (newest first) |
 | Software | `_data/software.yml` (newest first) |
 | Service | `_data/service.yml` (newest first) |
+| News | `_data/news.yml` (newest first) |
 | Blogs | `_data/blogs.yml` (newest first) |
 | Rufus and Alexa+ pages | `rufus.md`, `alexa-plus.md`; their links are in `_data/products.yml` |
 | Syllabus pages | the files in `syllabi/` |
-| News, projects, talks | the `.md` file with that name. For a dated entry, put the date on one line and `: ` plus the text on the next |
+| Projects, talks | the `.md` file with that name. For a dated entry, put the date on one line and `: ` plus the text on the next |
 | Visitor statistics | `google_analytics` and `microsoft_clarity` in `_config.yml` |
 | Photo | `assets/img/ritesh-sarkhel.jpg` (square, 800 px or larger) |
 | Home page illustration | `assets/img/illustration*.svg` (light, dark, and phone versions of each; the `-still` files are made from them for the Pause button) |
@@ -22,7 +23,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 
 ## Tests
 
-`tests/` opens every page in a real browser at 17 screen sizes, in light and dark themes, and checks what visitors do: the menu, contact links, papers, courses, software and blogs. It also checks accessibility (WCAG 2.2 AA, plus the stricter AAA contrast). GitHub runs it on every push. To run it yourself:
+`tests/` opens every page in a real browser at 17 screen sizes, in light and dark themes, and checks what visitors do: the menu, contact links, papers, courses, software and blogs. It also checks accessibility (WCAG 2.2 AA, plus the stricter AAA contrast): keyboard use, text at twice the normal size, wider letter spacing, high-contrast mode and more. GitHub runs it on every push. To run it yourself:
 
 ```
 pip install -r tests/requirements.txt
