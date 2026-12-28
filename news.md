@@ -20,22 +20,3 @@ April 2026
 
 2024
 : [Shopping MMLU](http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html), a benchmark of large language models for online shopping, appeared at NeurIPS.
-
-2023
-: Our paper on [label-efficient information extraction from web pages](https://www.amazon.science/publications/self-training-for-label-efficient-information-extraction-from-semi-structured-web-pages) appeared at VLDB.
-
-January 2023
-: Joined Amazon as an Applied Scientist.
-
-December 2021
-: Spent the fall as a Research Intern at Google.
-
-August 2021
-: Spent the summer as an Applied Scientist Intern at Amazon Science.
-
-April 2021
-: Became a Ph.D. candidate.
-: Presented, by invitation, at the 35th Hayes Research Forum.
-
-December 2020
-: Our work on information extraction from multimodal documents was accepted to VLDB 2021.
