@@ -14,7 +14,7 @@ Interested in making AI agents more reliable? [Work with us](https://jantram.git
 ## Recent news
 
 May 2026
-: Spoke at the Persistent Systems headquarters in Pune about Jantram's work and plans.
+: Presented our current research directions in [Persistent Systems](https://www.persistent.com/) Lab HQ, Pune
 
 April 2026
 : Joined IIT Kharagpur as an Assistant Professor.
