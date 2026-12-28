@@ -3,7 +3,7 @@ title: Blogs
 description: "Articles on AI agents by researchers at Jantram, the research group directed by Ritesh Sarkhel at IIT Kharagpur."
 permalink: /blogs/
 ---
-Posts by [Jantram](https://jantram.github.io) researchers that I have shared on [LinkedIn]({{ site.author.linkedin }}).
+Posts by [Jantram](https://jantram.github.io) researchers
 {% for m in site.data.blogs %}
 <h2>{{ m.month }}</h2>
 <ul>
