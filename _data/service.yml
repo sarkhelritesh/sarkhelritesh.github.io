@@ -1,4 +1,4 @@
-# Service page, newest year first. In each list, a year holds one or more entries.
+# Service page, newest year first.
 
 committees:   # short and name are needed; track is optional
   - year: 2027
@@ -29,15 +29,3 @@ committees:   # short and name are needed; track is optional
       - short: EMNLP
         name: Conference on Empirical Methods in Natural Language Processing
         track: Unsupervised and Weakly-Supervised Methods in NLP track
-
-events:       # name and role are needed
-  - year: 2021
-    items:
-      - { name: "First Year Engineering Design Showcase, The Ohio State University", role: Judge }
-      - { name: Undergraduate Research Forum for Engineering and Architecture, role: Judge }
-  - year: 2019
-    items:
-      - { name: Workshop on Human-In-the-Loop Data Analytics (HILDA), role: Student organizer }
-  - year: 2015
-    items:
-      - { name: IEEE 2nd International Conference on Recent Trends in Information Systems (ReTIS), role: Student organizer }
