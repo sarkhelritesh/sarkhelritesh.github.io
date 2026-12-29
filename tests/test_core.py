@@ -179,6 +179,9 @@ def test_every_listed_course_syllabus_opens(page):
         page.goto("/courses/")
         link = page.get_by_role("link", name=re.compile("^Syllabus")).nth(i)
         course = link.get_attribute("aria-label").removeprefix("Syllabus for ")
+        if not link.get_attribute("href").startswith("/"):
+            assert link.get_attribute("href").startswith("https://"), course  # kept on another site
+            continue
         link.click()
         page.wait_for_url("**/courses/**/")
         page.get_by_role("heading", name="Syllabus").wait_for()
@@ -190,6 +193,8 @@ def test_every_listed_course_syllabus_opens(page):
 def test_menu_pages_are_fetched_ahead(page):
     fetched = []
     page.on("request", lambda r: fetched.append(r.url))
+    # Chrome guesses the connection speed, and a busy test machine can look slow
+    page.add_init_script("Object.defineProperty(navigator, 'connection', { value: { effectiveType: '4g' } })")
     page.goto("/")
     menu = page.locator("#menu a").evaluate_all("all => all.map(a => a.href)")
     for _ in range(50):
@@ -205,7 +210,7 @@ def test_courses_share_one_format(page):
     page.goto("/courses/")
     assert page.locator("main li strong a").count() == 0, "links follow the name; they are not on it"
     for text in page.locator("main li").all_inner_texts():
-        assert re.fullmatch(r".+ \(CS\d{5}\)( · (Syllabus|Course page))*", text.strip()), text
+        assert re.fullmatch(r".+ \(CS\d{5}\)( · Syllabus)?", text.strip()), text
 
 
 def test_blogs_are_grouped_by_month_newest_first(page):

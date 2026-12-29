@@ -1,5 +1,5 @@
 # Courses page. The newest term goes first.
-# Each course needs a name. Optional: code, url (course page), syllabus, note.
+# Each course needs a name. Optional: code, syllabus (a page here or on another site), note.
 # Syllabus pages are in the syllabi folder.
 
 - term: Spring 2027 (upcoming), IIT Kharagpur
@@ -15,6 +15,4 @@
   courses:
     - name: Scalable Data Mining
       code: CS60021
-      url: https://dchakravorty2000.github.io/Scalable_Data_Mining_CS60021_2026/
-    - name: Programming and Data Structures Laboratory
-      code: CS19003
+      syllabus: https://dchakravorty2000.github.io/Scalable_Data_Mining_CS60021_2026/
