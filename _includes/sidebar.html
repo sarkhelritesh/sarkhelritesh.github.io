@@ -1,7 +1,7 @@
 {%- assign a = site.author -%}
 {%- assign role = a.role | split: ", " -%}
 <aside class="profile" aria-label="Profile">
-  <img src="{{ a.photo | relative_url }}" alt="{{ a.name }}, {{ a.role }}" width="150" height="150">
+  <img src="{{ a.photo | replace: '.jpg', '-300.jpg' | relative_url }}" srcset="{{ a.photo | replace: '.jpg', '-300.jpg' | relative_url }} 300w, {{ a.photo | replace: '.jpg', '-450.jpg' | relative_url }} 450w" sizes="(max-width: 43.75em) 84px, 150px" alt="{{ a.name }}, {{ a.role }}" width="150" height="150">
   <div>
     {% if page.url == "/" %}<h1 class="name">{{ a.name }}</h1>{% else %}<p class="name">{{ a.name }}</p>{% endif %}
     <p class="role">{{ role[0] }}<span class="narrow">, {{ role[1] }}</span></p>

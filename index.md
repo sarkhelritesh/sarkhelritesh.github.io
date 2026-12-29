@@ -7,7 +7,7 @@ I am an Assistant Professor in the Department of Computer Science and Engineerin
 
 My research is on systems that collect domain knowledge from many kinds of sources, reason over it, and work well with people in the loop. My papers have appeared at ICLR, NeurIPS, VLDB, SIGMOD, IJCAI, COLING and EMNLP (Findings), and in Pattern Recognition. Some of them are on the [publications](/publications/) page.
 
-Before Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship [Rufus](/rufus/), the shopping assistant in Amazon Search, and [Alexa+](/alexa-plus/). I did my Ph.D. at The Ohio State University with [Arnab Nandi](http://arnab.org).
+Before Kharagpur, I was an Applied Scientist at Amazon in Seattle, where I helped ship [Rufus](/rufus/), the shopping assistant in Amazon Search, and [Alexa+](/alexa-plus/). I did my Ph.D. at The Ohio State University with [Arnab Nandi](https://arnab.org/).
 
 Interested in making AI agents more reliable? [Work with us](https://jantram.github.io/agentic-ai-reliability/) at Jantram.
 
@@ -20,7 +20,7 @@ April 2026
 : Joined IIT Kharagpur as an Assistant Professor.
 
 2026
-: Our paper on [multimodal policy internalization for conversational agents](https://doi.org/10.48550/arXiv.2510.09474) appeared at ICLR.
+: Our paper on [multimodal policy internalization for conversational agents](https://arxiv.org/abs/2510.09474) appeared at ICLR.
 
 [All news](/news/)
 
@@ -48,4 +48,4 @@ April 2026
 ## Education
 
 2016–2022
-: Ph.D. in Computer Science and Engineering, The Ohio State University<br><span class="muted">Thesis: [Data Preparation from Visually Rich Documents](http://rave.ohiolink.edu/etdc/view?acc_num=osu1667174689895193)</span>
+: Ph.D. in Computer Science and Engineering, The Ohio State University<br><span class="muted">Thesis: [Data Preparation from Visually Rich Documents](https://rave.ohiolink.edu/etdc/view?acc_num=osu1667174689895193)</span>

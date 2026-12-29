@@ -50,7 +50,8 @@
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=3">
   {% include analytics.html %}
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>
+{% include style.css %}  </style>
 </head>
 <body{% unless page.url == "/" %} class="inner"{% endunless %}>
   <a class="skip" href="#content">Skip to content</a>
@@ -87,6 +88,21 @@
       });
       nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggle(false); });
       window.addEventListener('pageshow', function () { toggle(false); });
+
+      // Fetches the site's other pages in the background, so that they open at once.
+      // Skipped on slow connections and when the visitor asks to save data.
+      window.addEventListener('load', function () {
+        var line = navigator.connection || {}, seen = {};
+        if (line.saveData || /2g/.test(line.effectiveType)) return;
+        (window.requestIdleCallback || setTimeout)(function () {
+          document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+            var page = a.pathname;
+            if (seen[page] || page === location.pathname || page.slice(-1) !== '/') return;
+            seen[page] = true;
+            fetch(page, { priority: 'low' }).catch(function () {});
+          });
+        });
+      });
 
       // The picture stands still if you press Pause, or if your device asks for less motion
       var pause = document.querySelector('.pause');

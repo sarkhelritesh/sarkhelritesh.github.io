@@ -6,7 +6,7 @@
   short: ICLR
   venue: International Conference on Learning Representations
   year: 2026
-  url: https://doi.org/10.48550/arXiv.2510.09474
+  url: https://arxiv.org/abs/2510.09474
   pdf: https://arxiv.org/pdf/2510.09474
 
 - title: Train a Unified Multimodal Data Quality Classifier with Synthetic Data
@@ -14,7 +14,7 @@
   short: EMNLP
   venue: "Findings of the Association for Computational Linguistics: EMNLP"
   year: 2025
-  url: https://doi.org/10.18653/v1/2025.findings-emnlp.104
+  url: https://aclanthology.org/2025.findings-emnlp.104/
   pdf: https://aclanthology.org/2025.findings-emnlp.104.pdf
 
 - title: "DocTalk: Scalable Graph-based Dialogue Synthesis for Enhancing LLM Conversational Capabilities"
@@ -31,7 +31,7 @@
   venue: Advances in Neural Information Processing Systems
   details: Datasets and Benchmarks Track
   year: 2024
-  url: http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html
+  url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html
   pdf: https://proceedings.neurips.cc/paper_files/paper/2024/file/2049d75dd13db049897562bcf7d59da8-Paper-Datasets_and_Benchmarks_Track.pdf
 
 - title: Multi-Task Online Shopping Challenge for LLMs
@@ -54,4 +54,4 @@
   venue: Bulletin of the IEEE Technical Committee on Data Engineering
   details: 45(3)
   year: 2022
-  pdf: http://sites.computer.org/debull/A22sept/p82.pdf
+  pdf: https://par.nsf.gov/servlets/purl/10377784

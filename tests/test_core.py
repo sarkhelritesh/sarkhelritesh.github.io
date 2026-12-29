@@ -159,6 +159,19 @@ def test_every_listed_course_syllabus_opens(page):
         page.wait_for_url("**/courses/")
 
 
+def test_menu_pages_are_fetched_ahead(page):
+    fetched = []
+    page.on("request", lambda r: fetched.append(r.url))
+    page.goto("/")
+    menu = page.locator("#menu a").evaluate_all("all => all.map(a => a.href)")
+    for _ in range(50):
+        if set(menu) <= set(fetched):
+            break
+        page.wait_for_timeout(100)
+    assert set(menu) <= set(fetched)
+    assert not [u for u in fetched if u.endswith(".pdf")], "large files wait until someone asks for them"
+
+
 def test_courses_share_one_format(page):
     """Name (code), then any link, in every term."""
     page.goto("/courses/")

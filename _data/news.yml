@@ -9,10 +9,10 @@
       month: May
     - text: "Joined IIT Kharagpur as an Assistant Professor."
       month: April
-    - text: "Our paper on [multimodal policy internalization for conversational agents](https://doi.org/10.48550/arXiv.2510.09474) appeared at ICLR."
+    - text: "Our paper on [multimodal policy internalization for conversational agents](https://arxiv.org/abs/2510.09474) appeared at ICLR."
 - year: 2025
   items:
-    - text: "Our paper on [multimodal data quality classification](https://doi.org/10.18653/v1/2025.findings-emnlp.104) appeared at EMNLP (Findings), and the one on [dialogue synthesis](https://aclanthology.org/2025.sigdial-1.53/) at SIGDIAL."
+    - text: "Our paper on [multimodal data quality classification](https://aclanthology.org/2025.findings-emnlp.104/) appeared at EMNLP (Findings), and the one on [dialogue synthesis](https://aclanthology.org/2025.sigdial-1.53/) at SIGDIAL."
 - year: 2024
   items:
-    - text: "[Shopping MMLU](http://papers.nips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html), a benchmark of large language models for online shopping, appeared at NeurIPS."
+    - text: "[Shopping MMLU](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2049d75dd13db049897562bcf7d59da8-Abstract-Datasets_and_Benchmarks_Track.html), a benchmark of large language models for online shopping, appeared at NeurIPS."

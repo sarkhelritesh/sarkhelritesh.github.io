@@ -211,8 +211,10 @@ def test_images(open_page, screen, theme):
     """The photo is sharp, and the illustration matches the screen and theme."""
     page = open_page(screen, theme, "/")
     page.wait_for_function("[...document.images].every(i => i.complete)")
-    photo = page.evaluate("(({naturalWidth: n, width: w, height: h}) => ({n, w, h}))(document.querySelector('.profile img'))")
-    assert photo["w"] == photo["h"] and photo["n"] >= 3 * photo["w"], photo
+    photo = page.evaluate("""async () => { const shown = document.querySelector('.profile img'), file = new Image();
+      file.src = shown.currentSrc; await file.decode(); // the real size of the copy that the browser picked
+      return { file: file.naturalWidth, w: shown.width, h: shown.height, needed: shown.width * devicePixelRatio }; }""")
+    assert photo["w"] == photo["h"] and photo["file"] >= photo["needed"], photo
     figure = page.evaluate("(({currentSrc: s, naturalWidth: n, width: w, height: h}) => ({s, n, w, h}))(document.querySelector('figure img'))")
     expected = "illustration" + ("-phone" if screen.width <= PHONE_MAX else "") + ("-dark" if theme == "dark" else "") + ".svg"
     assert figure["s"].endswith("/" + expected), figure
