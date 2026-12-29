@@ -8,7 +8,7 @@
     <p class="role place">{{ a.department }}<br>{{ a.location }}</p>
     <ul>
       <li class="lab"><a href="{{ a.lab_url }}">{% include icon-lab.svg %}<span>{{ a.lab_name }}<span class="wide"> Lab</span></span></a></li>
-      <li><a href="mailto:{{ a.email }}" title="Email">{% include icon-email.svg %}<span>Email</span></a></li>
+      <li><a href="mailto:{{ a.email }}" title="Email">{% include icon-email.svg %}<span>Email</span></a><span class="note" role="status"></span></li>
       <li><a href="{{ a.scholar | escape }}" title="Google Scholar">{% include icon-scholar.svg %}<span><span class="wide">Google </span>Scholar</span></a></li>
       <li><a href="{{ a.linkedin }}" title="LinkedIn">{% include icon-linkedin.svg %}<span>LinkedIn</span></a></li>
       <li><a href="{{ a.github }}" title="GitHub">{% include icon-github.svg %}<span>GitHub</span></a></li>

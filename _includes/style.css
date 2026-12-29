@@ -68,6 +68,9 @@ main:focus { outline: none; }
 .profile ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; margin: 10px 0 0; padding: 0; }
 .profile li a { position: relative; display: flex; align-items: center; min-height: 40px; color: var(--muted); }
 .profile li a:hover { color: var(--link); }
+.profile li { position: relative; }
+.profile .note { position: absolute; top: 100%; left: 0; z-index: 1; white-space: nowrap; }
+.profile .note:not(:empty) { padding: 5px 10px; border-radius: 6px; background: var(--heading); color: var(--bg); font-size: 0.875rem; line-height: 1.4; }
 .icon { width: 20px; height: 20px; }
 
 /* Wide screens: the lab as a text link, then a row of icons whose names show on hover */

@@ -128,6 +128,34 @@ def test_contact_details_on_every_page(page):
         assert found == wanted, path
 
 
+def test_mail_icon_copies_the_address(page):
+    page.goto("/")
+    # Records the copied text, and keeps the mail app closed during the test
+    page.evaluate("""() => { navigator.clipboard.writeText = text => { window.copied = text; return Promise.resolve(); };
+      window.addEventListener('click', e => { window.stopped = e.defaultPrevented; e.preventDefault(); }); }""")
+    note = page.locator(".note")
+    assert note.inner_text() == ""
+    mail = page.locator(".profile a[href^='mailto:']")
+    for use in (mail.click, lambda: (mail.focus(), page.keyboard.press("Enter"))):
+        use()
+        page.wait_for_function("document.querySelector('.note').textContent === 'Email copied'", timeout=1000)
+        assert page.evaluate("window.copied") == "ritesh@cse.iitkgp.ac.in"
+        assert page.evaluate("window.stopped") is False, "the mail app still opens"
+        box = note.bounding_box()
+        assert box["x"] >= 0 and box["x"] + box["width"] <= page.viewport_size["width"]
+    page.wait_for_function("document.querySelector('.note').textContent === ''", timeout=5000)
+
+
+def test_mail_icon_still_works_if_copying_is_not_allowed(page):
+    page.goto("/")
+    page.evaluate("""() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
+      window.addEventListener('click', e => { window.stopped = e.defaultPrevented; e.preventDefault(); }); }""")
+    page.click(".profile a[href^='mailto:']")
+    page.wait_for_timeout(200)
+    assert page.evaluate("window.stopped") is False
+    assert page.inner_text(".note") == "", "it never claims to have copied when it has not"
+
+
 # ---- Content ----
 
 def test_publications(page):

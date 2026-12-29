@@ -89,6 +89,17 @@
       nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggle(false); });
       window.addEventListener('pageshow', function () { toggle(false); });
 
+      // The mail icon opens the mail app and also copies the address, for people without one
+      var mail = document.querySelector('.profile a[href^="mailto:"]'), note = document.querySelector('.note'), timer;
+      mail.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(mail.getAttribute('href').slice(7)).then(function () {
+          clearTimeout(timer);
+          note.textContent = 'Email copied';
+          timer = setTimeout(function () { note.textContent = ''; }, 3000);
+        }, function () {});
+      });
+
       // Fetches the site's other pages in the background, so that they open at once.
       // Skipped on slow connections and when the visitor asks to save data.
       window.addEventListener('load', function () {
