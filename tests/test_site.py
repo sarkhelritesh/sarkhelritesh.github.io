@@ -20,7 +20,7 @@ def test_internal_links_and_files_exist(file):
     assert not missing
 
 
-@pytest.mark.parametrize("icon", ["favicon.ico", "assets/img/favicon.svg", "assets/img/apple-touch-icon.png"])
+@pytest.mark.parametrize("icon", ["favicon.ico", "favicon-192.png", "assets/img/favicon.svg", "apple-touch-icon.png"])
 def test_icons_are_linked(icon):
     assert (SITE / icon).is_file()
     assert f'href="/{icon}?v=' in (SITE / "index.html").read_text(encoding="utf-8")

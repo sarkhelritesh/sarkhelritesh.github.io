@@ -115,7 +115,7 @@ def test_pages_load_without_errors(page):
 
 def test_contact_details_on_every_page(page):
     wanted = {
-        "Jantram research group": "https://jantram.github.io",
+        "Jantram Lab": "https://jantram.github.io",
         "Email": "mailto:ritesh@cse.iitkgp.ac.in",
         "Google Scholar": "https://scholar.google.com/citations?user=6FE__csAAAAJ&hl=en",
         "LinkedIn": "https://www.linkedin.com/in/ritesh-sarkhel-02525748/",
@@ -157,6 +157,14 @@ def test_every_listed_course_syllabus_opens(page):
         assert page.locator("h1").inner_text() == course
         page.get_by_role("link", name="All courses").click()
         page.wait_for_url("**/courses/")
+
+
+def test_courses_share_one_format(page):
+    """Name (code), then any link, in every term."""
+    page.goto("/courses/")
+    assert page.locator("main li strong a").count() == 0, "links follow the name; they are not on it"
+    for text in page.locator("main li").all_inner_texts():
+        assert re.fullmatch(r".+ \(CS\d{5}\)( · (Syllabus|Course page))*", text.strip()), text
 
 
 def test_blogs_are_grouped_by_month_newest_first(page):

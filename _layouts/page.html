@@ -44,9 +44,10 @@
   {%- if page.url == "/publications/" %}
   {% include papers.html %}
   {%- endif %}
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="32x32">
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}?v=2">
-  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}?v=2">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="32x32">
+  <link rel="icon" type="image/png" href="{{ '/favicon-192.png' | relative_url }}?v=3" sizes="192x192">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}?v=3">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=3">
   {% include analytics.html %}
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
