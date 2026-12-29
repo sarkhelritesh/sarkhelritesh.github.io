@@ -7,7 +7,7 @@ permalink: /courses/
 <h2>{{ group.term }}</h2>
 <ul>
 {%- for c in group.courses %}
-  <li><strong>{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</strong>{% if c.code %} ({{ c.code }}){% endif %}{% if c.note %}, {{ c.note }}{% endif %}{% if c.syllabus %} &middot; <a href="{{ c.syllabus | relative_url }}" aria-label="Syllabus for {{ c.name }}">Syllabus</a>{% endif %}</li>
+  <li><strong>{{ c.name }}</strong>{% if c.code %} ({{ c.code }}){% endif %}{% if c.note %}, {{ c.note }}{% endif %}{% if c.syllabus %} &middot; <a href="{{ c.syllabus | relative_url }}" aria-label="Syllabus for {{ c.name }}">Syllabus</a>{% endif %}{% if c.url %} &middot; <a href="{{ c.url }}" aria-label="Course page for {{ c.name }}">Course page</a>{% endif %}</li>
 {%- endfor %}
 </ul>
 {% endfor %}
