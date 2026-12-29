@@ -4,7 +4,6 @@ committees:   # short and name are needed; track is optional
   - year: 2027
     items:
       - { short: KDD, name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining }
-      - { short: ECAI, name: European Conference on Artificial Intelligence }
   - year: 2026
     items:
       - { short: VLDB, name: International Conference on Very Large Data Bases }

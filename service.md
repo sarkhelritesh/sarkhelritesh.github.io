@@ -1,6 +1,6 @@
 ---
 title: Service
-description: "Academic service by Ritesh Sarkhel, IIT Kharagpur: program committees for KDD, ECAI, VLDB, ICDE, SIGMOD, EMNLP and ACL."
+description: "Academic service by Ritesh Sarkhel, IIT Kharagpur: program committees for KDD, VLDB, ICDE, SIGMOD, EMNLP and ACL."
 permalink: /service/
 ---
 ## Program committees
