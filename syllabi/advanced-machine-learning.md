@@ -8,7 +8,7 @@ CS60073, Spring 2027, IIT Kharagpur
 
 ## Syllabus
 
-This lecture schedule is tentative and may change. Weeks follow the [IIT Kharagpur academic calendar](https://www.iitkgp.ac.in/academic-calendar-ug).
+Classes are on Wednesdays, Thursdays and Fridays, and each week is listed by its Wednesday. This schedule is tentative and may change. It follows the [IIT Kharagpur academic calendar](https://www.iitkgp.ac.in/academic-calendar-ug).
 
 {% include years.html groups=site.data.advanced_ml_schedule kind="weeks" %}
 

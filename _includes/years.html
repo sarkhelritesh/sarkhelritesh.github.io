@@ -1,7 +1,7 @@
 <dl class="years{% if include.kind %} {{ include.kind }}{% endif %}">
 {%- for g in include.groups %}
-  <div{% if g.exam %} class="exam"{% endif %}>
-    <dt>{{ g.year }}</dt>
+  <div{% if g.mark %} class="mark {{ g.mark }}"{% endif %}>
+    <dt>{% if include.kind == "weeks" %}<span class="of">Week of</span> {% endif %}{{ g.year }}</dt>
     {%- for i in g.items %}
     <dd>{% if i.short %}<strong>{{ i.short }}</strong> {% endif %}<span>{% if i.text %}{{ i.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% else %}{{ i.name }}{% endif %}{% assign more = i.track | default: i.role | default: i.month %}{% if more %}<br><span class="muted">{{ more }}</span>{% endif %}</span></dd>
     {%- endfor %}

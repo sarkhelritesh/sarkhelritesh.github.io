@@ -1,4 +1,5 @@
 """What visitors do on the site: move around, find contact details, papers, courses and blogs."""
+import datetime
 import re
 from collections import Counter
 
@@ -194,9 +195,14 @@ def test_advanced_ml_schedule_matches_the_academic_calendar(page):
     page.goto("/courses/spring-2027/advanced-machine-learning/")
     weeks = page.locator(".weeks > div")
     dates = weeks.locator("dt").all_inner_texts()
-    assert len(dates) == 15 and dates[0] == "4–8 Jan" and dates[-2] == "12–16 Apr"
-    exams = {e.locator("dt").inner_text(): e.locator("dd strong").inner_text() for e in page.locator(".weeks .exam").all()}
-    assert exams == {"22 Feb – 5 Mar": "Mid-semester examinations", "20–30 Apr": "End-semester examinations"}
+    dates = [" ".join(d.split()) for d in dates]
+    assert len(dates) == 15 and dates[0] == "Week of 6 Jan" and dates[-2] == "Week of 14 Apr"
+    for date in dates:
+        day = datetime.datetime.strptime(date + " 2027", "Week of %d %b %Y")
+        assert day.weekday() == 2, f"{date} is not a Wednesday"
+    marked = [(" ".join(e.locator("dt").inner_text().split()), e.locator("dd strong").inner_text()) for e in page.locator(".weeks .mark").all()]
+    assert marked == [("Week of 17 Feb", "Term project"), ("Week of 24 Feb", "Mid-semester examinations"),
+                      ("Week of 7 Apr", "Term project"), ("Week of 21 Apr", "End-semester examinations")]
     assert page.locator("meta[name=robots]").get_attribute("content").startswith("index")
 
 

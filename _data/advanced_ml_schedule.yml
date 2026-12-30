@@ -1,66 +1,68 @@
 # Lecture schedule on the Advanced Machine Learning syllabus page.
-# year is the week; text is the topic; track is what will be covered.
-# exam: true highlights an examination period.
+# year is the Wednesday of the week, the first class day; text is the topic; track is what will be covered.
+# mark: exam or project highlights the week.
 # Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
 
-- year: "4–8 Jan"
+- year: "6 Jan"
   items:
     - text: "**Transformers**"
       track: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs, attention, the Transformer architecture, a worked example from start to finish"
-- year: "11–15 Jan"
+- year: "13 Jan"
   items:
     - text: "**Large language models I**"
       track: "Families of Transformer models, what makes an LLM, mixture of experts, multi-head, multi-query and grouped-query attention"
-- year: "18–22 Jan"
+- year: "20 Jan"
   items:
     - text: "**Large language models II**"
       track: "Position embeddings (RoPE and its variants), context length, temperature, sampling strategies"
-- year: "25–29 Jan"
+- year: "27 Jan"
   items:
     - text: "**LLM training**"
       track: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
-- year: "1–5 Feb"
+- year: "3 Feb"
   items:
     - text: "**Reinforcement learning for LLMs**"
       track: "Notation, reward design, policy gradients and their limits, preference tuning with PPO"
-- year: "8–12 Feb"
+- year: "10 Feb"
   items:
     - text: "**LLM systems**"
       track: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
-- year: "15–19 Feb"
+- year: "17 Feb"
+  mark: project
   items:
     - text: "**Term project**"
       track: "Details to be announced"
-- year: "22 Feb – 5 Mar"
-  exam: true
+- year: "24 Feb"
+  mark: exam
   items:
     - text: "**Mid-semester examinations**"
-      track: "Two weeks set aside in the academic calendar"
-- year: "8–12 Mar"
+      track: "22 February to 5 March, as set in the academic calendar"
+- year: "10 Mar"
   items:
     - text: "**AI agents**"
       track: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
-- year: "15–19 Mar"
+- year: "17 Mar"
   items:
     - text: "**LLM evaluation**"
       track: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
-- year: "22–26 Mar"
+- year: "24 Mar"
   items:
     - text: "**Reasoning models**"
       track: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
-- year: "29 Mar – 2 Apr"
+- year: "31 Mar"
   items:
     - text: "To be announced"
-- year: "5–9 Apr"
+- year: "7 Apr"
+  mark: project
   items:
     - text: "**Term project**"
       track: "Details to be announced"
-- year: "12–16 Apr"
+- year: "14 Apr"
   items:
     - text: "**Trending topics**"
       track: "Multimodal models, review of the course, closing discussion"
-- year: "20–30 Apr"
-  exam: true
+- year: "21 Apr"
+  mark: exam
   items:
     - text: "**End-semester examinations**"
-      track: "Set aside in the academic calendar"
+      track: "20 to 30 April, as set in the academic calendar"
