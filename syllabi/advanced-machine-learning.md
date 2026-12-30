@@ -1,8 +1,6 @@
 ---
 title: Advanced Machine Learning
-description: "Syllabus for Advanced Machine Learning (CS60073), taught by Ritesh Sarkhel at IIT Kharagpur in Spring 2027."
-# Delete the next line once the syllabus is written, so Google can list this page
-placeholder: true
+description: "Tentative syllabus and week-by-week lecture schedule for Advanced Machine Learning (CS60073), taught by Ritesh Sarkhel at IIT Kharagpur in Spring 2027."
 permalink: /courses/spring-2027/advanced-machine-learning/
 section: /courses/
 ---
@@ -10,6 +8,10 @@ CS60073, Spring 2027, IIT Kharagpur
 
 ## Syllabus
 
-Coming soon.
+This lecture schedule is tentative and may change. Weeks follow the [IIT Kharagpur academic calendar](https://www.iitkgp.ac.in/academic-calendar-ug).
+
+{% include years.html groups=site.data.advanced_ml_schedule kind="weeks" %}
+
+The topics are based on [Stanford's CME 295](https://cme295.stanford.edu/syllabus/).
 
 [All courses](/courses/)

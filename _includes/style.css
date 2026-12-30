@@ -5,6 +5,7 @@
   --heading: #1d2125;
   --muted: #4f575e;
   --line: #e6e8ea;
+  --tint: #eaf2f5;
   --link: #165c77;
   --link-hover: #0c3b4e;
 }
@@ -15,6 +16,7 @@
     --heading: #eff3f5;
     --muted: #a2aeb5;
     --line: #2a3238;
+    --tint: #1c2a31;
     --link: #74bfdb;
     --link-hover: #a5d9ec;
   }
@@ -118,6 +120,9 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .years dd { display: flex; line-height: 1.5; }
 .years dd strong { flex: 0 0 5.5rem; }
 .years .muted { font-size: 0.9375rem; }
+.weeks > div { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.weeks .exam { margin: 0 -12px; padding-left: 12px; padding-right: 12px; background: var(--tint); }
+.weeks .exam .muted { color: var(--ink); }
 
 /* Publications */
 .pubs { border-bottom: 1px solid var(--line); }
@@ -253,6 +258,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .menu-button[aria-expanded="true"] i::before, .menu-button[aria-expanded="true"] i::after { background: ButtonText; }
 }
 @media print {
-  :root { color-scheme: light; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #4f575e; --link: #165c77; }
+  :root { color-scheme: light; --tint: #fff; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #4f575e; --link: #165c77; }
   .masthead ul, .menu-button, .pause, .skip { display: none !important; }
 }

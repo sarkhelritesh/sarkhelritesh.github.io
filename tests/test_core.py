@@ -190,6 +190,16 @@ def test_every_listed_course_syllabus_opens(page):
         page.wait_for_url("**/courses/")
 
 
+def test_advanced_ml_schedule_matches_the_academic_calendar(page):
+    page.goto("/courses/spring-2027/advanced-machine-learning/")
+    weeks = page.locator(".weeks > div")
+    dates = weeks.locator("dt").all_inner_texts()
+    assert len(dates) == 15 and dates[0] == "4–8 Jan" and dates[-2] == "12–16 Apr"
+    exams = {e.locator("dt").inner_text(): e.locator("dd strong").inner_text() for e in page.locator(".weeks .exam").all()}
+    assert exams == {"22 Feb – 5 Mar": "Mid-semester examinations", "20–30 Apr": "End-semester examinations"}
+    assert page.locator("meta[name=robots]").get_attribute("content").startswith("index")
+
+
 def test_menu_pages_are_fetched_ahead(page):
     fetched = []
     page.on("request", lambda r: fetched.append(r.url))

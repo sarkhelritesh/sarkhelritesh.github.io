@@ -112,7 +112,7 @@
             seen[page] = true;
             fetch(page, { priority: 'low' }).catch(function () {});
           });
-        });
+        }, { timeout: 2000 }); // when idle, or after two seconds
       });
 
       // The picture stands still if you press Pause, or if your device asks for less motion
