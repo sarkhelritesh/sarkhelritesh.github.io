@@ -5,34 +5,33 @@
 
 - year: "4–8 Jan"
   items:
-    - text: "**Transformers I**"
-      track: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs"
+    - text: "**Transformers**"
+      track: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs, attention, the Transformer architecture, a worked example from start to finish"
 - year: "11–15 Jan"
-  items:
-    - text: "**Transformers II**"
-      track: "Attention, the Transformer architecture, a worked example from start to finish"
-- year: "18–22 Jan"
   items:
     - text: "**Large language models I**"
       track: "Families of Transformer models, what makes an LLM, mixture of experts, multi-head, multi-query and grouped-query attention"
-- year: "25–29 Jan"
+- year: "18–22 Jan"
   items:
     - text: "**Large language models II**"
       track: "Position embeddings (RoPE and its variants), context length, temperature, sampling strategies"
+- year: "25–29 Jan"
+  items:
+    - text: "**LLM training**"
+      track: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
     - text: "Holiday: 26 January, Republic Day"
 - year: "1–5 Feb"
   items:
-    - text: "**LLM training I**"
-      track: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA"
+    - text: "**Reinforcement learning for LLMs**"
+      track: "Notation, reward design, policy gradients and their limits, preference tuning with PPO"
 - year: "8–12 Feb"
   items:
-    - text: "**LLM training II**"
-      track: "Preference tuning (RLHF, DPO), reasoning, on-policy distillation, distilling into smaller models"
+    - text: "**LLM systems**"
+      track: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
     - text: "Holiday: 11 February, Sri Panchami"
 - year: "15–19 Feb"
   items:
-    - text: "**Reinforcement learning with LLMs**"
-      track: "Notation, reward design, policy gradients and their limits, preference tuning with PPO, reasoning with GRPO, on-policy distillation"
+    - text: "**Term project**"
 - year: "22 Feb – 5 Mar"
   exam: true
   items:
@@ -40,29 +39,27 @@
       track: "Two weeks set aside in the academic calendar"
 - year: "8–12 Mar"
   items:
-    - text: "**LLM systems**"
-      track: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
+    - text: "**AI agents**"
+      track: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
     - text: "Holiday: 10 March, Id-ul-Fitr (depends on the moon)"
 - year: "15–19 Mar"
   items:
-    - text: "**AI agents I**"
-      track: "Tool calling, the Model Context Protocol (MCP), memory and retrieval"
+    - text: "**LLM evaluation**"
+      track: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
 - year: "22–26 Mar"
   items:
-    - text: "**AI agents II**"
-      track: "Context compaction, improving the agent harness, coding agents, skills and plugins"
+    - text: "**Reasoning models**"
+      track: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
     - text: "Holidays: 23 March, Holi, and 26 March, Good Friday"
 - year: "29 Mar – 2 Apr"
   items:
-    - text: "**LLM evaluation**"
-      track: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
+    - text: "To be announced"
 - year: "5–9 Apr"
   items:
-    - text: "**Diffusion LLMs**"
-      track: "Continuous, discrete and masked diffusion, training, inference"
+    - text: "**Term project**"
 - year: "12–16 Apr"
   items:
-    - text: "**Current topics and recap**"
+    - text: "**Trending topics**"
       track: "Multimodal models, review of the course, closing discussion"
 - year: "20–30 Apr"
   exam: true
