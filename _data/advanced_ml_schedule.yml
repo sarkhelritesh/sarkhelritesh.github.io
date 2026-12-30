@@ -1,7 +1,7 @@
 # Lecture schedule on the Advanced Machine Learning syllabus page.
 # year is the week; text is the topic; track is what will be covered.
 # exam: true highlights an examination period.
-# Weeks follow the IIT Kharagpur academic calendar and holiday list for Spring 2027.
+# Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
 
 - year: "4–8 Jan"
   items:
@@ -19,7 +19,6 @@
   items:
     - text: "**LLM training**"
       track: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
-    - text: "Holiday: 26 January, Republic Day"
 - year: "1–5 Feb"
   items:
     - text: "**Reinforcement learning for LLMs**"
@@ -28,10 +27,10 @@
   items:
     - text: "**LLM systems**"
       track: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
-    - text: "Holiday: 11 February, Sri Panchami"
 - year: "15–19 Feb"
   items:
     - text: "**Term project**"
+      track: "Details to be announced"
 - year: "22 Feb – 5 Mar"
   exam: true
   items:
@@ -41,7 +40,6 @@
   items:
     - text: "**AI agents**"
       track: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
-    - text: "Holiday: 10 March, Id-ul-Fitr (depends on the moon)"
 - year: "15–19 Mar"
   items:
     - text: "**LLM evaluation**"
@@ -50,13 +48,13 @@
   items:
     - text: "**Reasoning models**"
       track: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
-    - text: "Holidays: 23 March, Holi, and 26 March, Good Friday"
 - year: "29 Mar – 2 Apr"
   items:
     - text: "To be announced"
 - year: "5–9 Apr"
   items:
     - text: "**Term project**"
+      track: "Details to be announced"
 - year: "12–16 Apr"
   items:
     - text: "**Trending topics**"
