@@ -12,6 +12,4 @@ Classes are on Wednesdays, Thursdays and Fridays, and each week is listed by its
 
 {% include years.html groups=site.data.advanced_ml_schedule kind="weeks" %}
 
-The topics are based on [Stanford's CME 295](https://cme295.stanford.edu/syllabus/).
-
 [All courses](/courses/)
