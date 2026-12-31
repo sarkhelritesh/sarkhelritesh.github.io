@@ -159,12 +159,14 @@ def test_every_uploaded_slide_is_on_the_page(course):
         assert f"/{COURSES[course]}/{week}/{f.name}" in links, f"{f.name} is missing from the page"
 
 
-def test_each_topic_links_to_two_papers(browser, base_url):
+@every_course
+def test_each_topic_links_to_two_papers(browser, base_url, course):
     page = browser.new_page()
-    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
+    page.goto(base_url + course)
     rows = page.locator(".weeks tbody tr:not(.mark)").filter(has=page.locator("strong"))
     papers = page.locator(".weeks .paper a")
-    assert rows.count() == 10 and papers.count() == 20
+    topics = 10 if "advanced" in course else 11
+    assert rows.count() == topics and papers.count() == 2 * topics
     for row in rows.all():
         assert row.locator(".paper a").count() == 2, row.inner_text()
     links = papers.evaluate_all("all => all.map(a => a.href)")

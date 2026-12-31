@@ -1,21 +1,90 @@
 # Lecture schedule on the Introduction to Agentic AI syllabus page.
-# week is the Monday, the first class day.
-# Topics are blank for now. To fill one in, add these lines under its week:
-#   topic: Name of the topic
-#   covers: "What the lectures cover (optional)"
+# week is the Monday, the first class day. covers (optional) says what the lectures include.
 # mark: exam or project highlights the week. Exam weeks have no slides.
+# reading (optional) links papers, as in advanced_ml_schedule.yml.
 # Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
-# Once topics are in, delete the placeholder line in syllabi/introduction-to-agentic-ai.md.
 #
 # Slides: any PDF or PowerPoint file in slides/introduction-to-agentic-ai/<week>/, such as
 # slides/introduction-to-agentic-ai/4-jan/, shows up in that week's row by itself.
 
 - week: 4 Jan
+  topic: "What Is an Agent?"
+  reading:
+    - title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+      authors: Yao et al.
+      year: 2022
+      short: ReAct
+      url: https://arxiv.org/abs/2210.03629
+    - title: "Cognitive Architectures for Language Agents"
+      authors: Sumers et al.
+      year: 2023
+      short: CoALA
+      url: https://arxiv.org/abs/2309.02427
 - week: 11 Jan
+  topic: "Tool Use"
+  reading:
+    - title: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+      authors: Schick et al.
+      year: 2023
+      short: Toolformer
+      url: https://arxiv.org/abs/2302.04761
+    - title: "Gorilla: Large Language Model Connected with Massive APIs"
+      authors: Patil et al.
+      year: 2023
+      short: Gorilla
+      url: https://arxiv.org/abs/2305.15334
 - week: 18 Jan
+  topic: "Context Management for Long-Context Agents"
+  reading:
+    - title: "Lost in the Middle: How Language Models Use Long Contexts"
+      authors: Liu et al.
+      year: 2023
+      short: Lost in the Middle
+      url: https://arxiv.org/abs/2307.03172
+    - title: "MemGPT: Towards LLMs as Operating Systems"
+      authors: Packer et al.
+      year: 2023
+      short: MemGPT
+      url: https://arxiv.org/abs/2310.08560
 - week: 25 Jan
+  topic: "Skills and Memory"
+  reading:
+    - title: "Voyager: An Open-Ended Embodied Agent with Large Language Models"
+      authors: Wang et al.
+      year: 2023
+      short: Voyager
+      url: https://arxiv.org/abs/2305.16291
+    - title: "Generative Agents: Interactive Simulacra of Human Behavior"
+      authors: Park et al.
+      year: 2023
+      short: Generative Agents
+      url: https://arxiv.org/abs/2304.03442
 - week: 1 Feb
+  topic: "Planning, Task Decomposition, and Multi-Agent Coordination"
+  reading:
+    - title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
+      authors: Yao et al.
+      year: 2023
+      short: Tree of Thoughts
+      url: https://arxiv.org/abs/2305.10601
+    - title: "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework"
+      authors: Hong et al.
+      year: 2023
+      short: MetaGPT
+      url: https://arxiv.org/abs/2308.00352
 - week: 8 Feb
+  topic: "Training I: SFT Algorithms"
+  reading:
+    - title: "Finetuned Language Models Are Zero-Shot Learners"
+      authors: Wei et al.
+      year: 2021
+      short: FLAN
+      url: https://arxiv.org/abs/2109.01652
+    - title: "AgentTuning: Enabling Generalized Agent Abilities for LLMs"
+      authors: Zeng et al.
+      year: 2023
+      short: AgentTuning
+      url: https://arxiv.org/abs/2310.12823
 - week: 15 Feb
   mark: project
   topic: Term project
@@ -28,9 +97,57 @@
   topic: Mid-semester examinations
   covers: "22 February to 5 March, as set in the academic calendar"
 - week: 8 Mar
+  topic: "Training II: RL Algorithms"
+  reading:
+    - title: "Proximal Policy Optimization Algorithms"
+      authors: Schulman et al.
+      year: 2017
+      short: PPO
+      url: https://arxiv.org/abs/1707.06347
+    - title: "Training language models to follow instructions with human feedback"
+      authors: Ouyang et al.
+      year: 2022
+      short: InstructGPT
+      url: https://arxiv.org/abs/2203.02155
 - week: 15 Mar
+  topic: "Training III: RL Algorithms"
+  reading:
+    - title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+      authors: Shao et al.
+      year: 2024
+      short: DeepSeekMath (GRPO)
+      url: https://arxiv.org/abs/2402.03300
+    - title: "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning"
+      authors: Jin et al.
+      year: 2025
+      short: Search-R1
+      url: https://arxiv.org/abs/2503.09516
 - week: 22 Mar
+  topic: "Computer Use Agents"
+  reading:
+    - title: "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments"
+      authors: Xie et al.
+      year: 2024
+      short: OSWorld
+      url: https://arxiv.org/abs/2404.07972
+    - title: "WebArena: A Realistic Web Environment for Building Autonomous Agents"
+      authors: Zhou et al.
+      year: 2023
+      short: WebArena
+      url: https://arxiv.org/abs/2307.13854
 - week: 29 Mar
+  topic: "Agent Safety"
+  reading:
+    - title: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
+      authors: Greshake et al.
+      year: 2023
+      short: Indirect prompt injection
+      url: https://arxiv.org/abs/2302.12173
+    - title: "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents"
+      authors: Debenedetti et al.
+      year: 2024
+      short: AgentDojo
+      url: https://arxiv.org/abs/2406.13352
 - week: 5 Apr
   mark: project
   topic: Term project
@@ -39,6 +156,18 @@
   topic: Term project
   covers: "Details to be announced"
 - week: 12 Apr
+  topic: "Agentic Frameworks"
+  reading:
+    - title: "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation"
+      authors: Wu et al.
+      year: 2023
+      short: AutoGen
+      url: https://arxiv.org/abs/2308.08155
+    - title: "OpenHands: An Open Platform for AI Software Developers as Generalist Agents"
+      authors: Wang et al.
+      year: 2024
+      short: OpenHands
+      url: https://arxiv.org/abs/2407.16741
 - week: 19 Apr
   mark: exam
   topic: End-semester examinations
