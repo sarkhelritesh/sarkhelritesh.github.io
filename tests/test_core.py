@@ -251,7 +251,7 @@ def test_agentic_ai_topics_are_in_order(page):
     weeks = [(" ".join(r.locator("th").inner_text().split()).removeprefix("Week of "), r.locator("td strong").inner_text()) for r in page.locator(".weeks tbody tr:not(.mark)").all()]
     assert weeks == [("4 Jan", "What Is an Agent?"), ("11 Jan", "Tool Use"), ("18 Jan", "Context Management for Long-Context Agents"),
                      ("25 Jan", "Skills and Memory"), ("1 Feb", "Planning, Task Decomposition, and Multi-Agent Coordination"),
-                     ("8 Feb", "Training I: SFT Algorithms"), ("8 Mar", "Training II: RL Algorithms"), ("15 Mar", "Training III: RL Algorithms"),
+                     ("8 Feb", "Training I: SFT Algorithms"), ("8 Mar", "Training II: RL Algorithms"), ("15 Mar", "Deep Research Agents"),
                      ("22 Mar", "Computer Use Agents"), ("29 Mar", "Agent Safety"), ("12 Apr", "Agentic Frameworks")]
     assert page.locator("meta[name=robots]").get_attribute("content").startswith("index")
 

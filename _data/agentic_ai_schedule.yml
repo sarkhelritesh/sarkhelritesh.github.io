@@ -110,18 +110,18 @@
       short: InstructGPT
       url: https://arxiv.org/abs/2203.02155
 - week: 15 Mar
-  topic: "Training III: RL Algorithms"
+  topic: "Deep Research Agents"
   reading:
-    - title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
-      authors: Shao et al.
-      year: 2024
-      short: DeepSeekMath (GRPO)
-      url: https://arxiv.org/abs/2402.03300
     - title: "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning"
       authors: Jin et al.
       year: 2025
       short: Search-R1
       url: https://arxiv.org/abs/2503.09516
+    - title: "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models"
+      authors: Shao et al.
+      year: 2024
+      short: STORM
+      url: https://arxiv.org/abs/2402.14207
 - week: 22 Mar
   topic: "Computer Use Agents"
   reading:
