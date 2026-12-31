@@ -154,3 +154,16 @@ def test_every_uploaded_slide_is_on_the_page(course):
         assert week in weeks, f"{f.relative_to(ROOT)} is not in the folder of a lecture week"
         links = [unquote(unescape(u)) for u in re.findall(r'href="([^"]+)"', html)]
         assert f"/{COURSES[course]}/{week}/{f.name}" in links, f"{f.name} is missing from the page"
+
+
+def test_reading_list_has_one_paper_for_each_topic(browser, base_url):
+    page = browser.new_page()
+    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
+    topics = page.locator(".weeks tbody tr:not(.mark) td:nth-child(2) strong").all_inner_texts()
+    papers = page.locator(".reading li")
+    assert papers.locator("strong").all_inner_texts() == topics, "the same topics, in the order they are taught"
+    links = papers.locator("a").evaluate_all("all => all.map(a => a.href)")
+    assert len(links) == len(set(links)) == len(topics)
+    assert all(re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{5}", link) for link in links), links
+    assert all(re.fullmatch(r".+, 20\d\d", by) for by in papers.locator(".muted").all_inner_texts())
+    page.close()

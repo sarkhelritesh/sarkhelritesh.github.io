@@ -153,6 +153,11 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .how p { margin: 0; }
 
 /* Publications */
+/* Reading list: topic, paper, authors */
+.reading { margin: 18px 0 32px; padding: 0; list-style: none; }
+.reading li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.reading strong { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
+.reading .muted { display: block; margin-top: 2px; font-size: 0.9375rem; }
 .pubs { border-bottom: 1px solid var(--line); }
 main .pubs h2 { margin: 0; font-size: inherit; line-height: 1.5; }
 .pubs ul { list-style: none; margin: 0; padding: 0; }

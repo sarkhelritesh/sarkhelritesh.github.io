@@ -3,27 +3,59 @@
 # mark: exam or project highlights the week. Exam weeks have no slides.
 # Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
 #
+# reading (optional) puts a paper in the reading list below the schedule, under the same topic.
+#
 # Slides: any PDF or PowerPoint file in slides/advanced-machine-learning/<week>/, such as
 # slides/advanced-machine-learning/6-jan/, shows up in that week's row by itself.
 
 - week: 6 Jan
   topic: Transformers
   covers: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs, attention, the Transformer architecture, a worked example from start to finish"
+  reading:
+    title: "Attention Is All You Need"
+    authors: Vaswani et al.
+    year: 2017
+    url: https://arxiv.org/abs/1706.03762
 - week: 13 Jan
   topic: Large language models I
   covers: "Families of Transformer models, what makes an LLM, mixture of experts, multi-head, multi-query and grouped-query attention"
+  reading:
+    title: "Language Models are Few-Shot Learners"
+    authors: Brown et al.
+    year: 2020
+    url: https://arxiv.org/abs/2005.14165
 - week: 20 Jan
   topic: Large language models II
   covers: "Position embeddings (RoPE and its variants), context length, temperature, sampling strategies"
+  reading:
+    title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+    authors: Su et al.
+    year: 2021
+    url: https://arxiv.org/abs/2104.09864
 - week: 27 Jan
   topic: LLM training
   covers: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
+  reading:
+    title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    authors: Hu et al.
+    year: 2021
+    url: https://arxiv.org/abs/2106.09685
 - week: 3 Feb
   topic: Reinforcement learning for LLMs
   covers: "Notation, reward design, policy gradients and their limits, preference tuning with PPO"
+  reading:
+    title: "Training language models to follow instructions with human feedback"
+    authors: Ouyang et al.
+    year: 2022
+    url: https://arxiv.org/abs/2203.02155
 - week: 10 Feb
   topic: LLM systems
   covers: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
+  reading:
+    title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+    authors: Dao et al.
+    year: 2022
+    url: https://arxiv.org/abs/2205.14135
 - week: 17 Feb
   mark: project
   topic: Term project
@@ -35,12 +67,27 @@
 - week: 10 Mar
   topic: AI agents
   covers: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
+  reading:
+    title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+    authors: Yao et al.
+    year: 2022
+    url: https://arxiv.org/abs/2210.03629
 - week: 17 Mar
   topic: LLM evaluation
   covers: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
+  reading:
+    title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+    authors: Zheng et al.
+    year: 2023
+    url: https://arxiv.org/abs/2306.05685
 - week: 24 Mar
   topic: Reasoning models
   covers: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
+  reading:
+    title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    authors: DeepSeek-AI
+    year: 2025
+    url: https://arxiv.org/abs/2501.12948
 - week: 31 Mar
   topic: To be announced
 - week: 7 Apr
@@ -50,6 +97,11 @@
 - week: 14 Apr
   topic: Trending topics
   covers: "Multimodal models, review of the course, closing discussion"
+  reading:
+    title: "Visual Instruction Tuning"
+    authors: Liu et al.
+    year: 2023
+    url: https://arxiv.org/abs/2304.08485
 - week: 21 Apr
   mark: exam
   topic: End-semester examinations
