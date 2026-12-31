@@ -278,8 +278,9 @@ def test_printing(open_page, path):
 
 @pytest.mark.parametrize("width", [1280, 390])
 @pytest.mark.parametrize("theme", ["light", "dark"])
-def test_upload_view_is_accessible_too(open_page, theme, width):
-    page = open_page("/courses/spring-2027/advanced-machine-learning/#upload", color_scheme=theme, viewport={"width": width, "height": 800})
+@pytest.mark.parametrize("course", ["advanced-machine-learning", "introduction-to-agentic-ai"])
+def test_upload_view_is_accessible_too(open_page, theme, width, course):
+    page = open_page(f"/courses/spring-2027/{course}/#upload", color_scheme=theme, viewport={"width": width, "height": 800})
     assert page.locator(".upload").first.is_visible()
     result = Axe().run(page, options=OPTIONS)
     assert not result.violations_count, result.generate_report()

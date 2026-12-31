@@ -26,7 +26,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 
 ## Tests
 
-`tests/` opens every page in a real browser at 17 screen sizes, in light and dark themes, and checks what visitors do: the menu, contact links, papers, courses, software and blogs. It also checks accessibility (WCAG 2.2 AA, plus the stricter AAA contrast): keyboard use, text at twice the normal size, wider letter spacing, high-contrast mode and more. GitHub runs it on every push. To run it yourself:
+`tests/` opens every page in a real browser at 17 screen sizes, in light and dark themes, and checks what visitors do: the menu, contact links, papers, courses, software and blogs. The course schedules are checked at every size as visitors see them, with the upload links showing and with sample slides. It also checks accessibility (WCAG 2.2 AA, plus the stricter AAA contrast): keyboard use, text at twice the normal size, wider letter spacing, high-contrast mode and more. GitHub runs it on every push. To run it yourself:
 
 ```
 pip install -r tests/requirements.txt
