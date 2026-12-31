@@ -22,6 +22,7 @@ ADD_SAMPLE_SLIDES = """() => {
   const put = (cell, names) => { cell.classList.remove('empty'); cell.querySelector('.none')?.remove();
     names.forEach(name => { const a = document.createElement('a'); a.href = '#sample-' + name; a.textContent = name; a.className = 'sample'; cell.prepend(a); }); };
   const cells = [...document.querySelectorAll('.weeks tbody .files')];
+  document.querySelectorAll('.weeks .files a:not(.upload)').forEach(a => a.remove());  // slides already posted
   put(cells[0], ['Slides']); put(cells[3], ['Slides 2', 'Slides 1']);
   const marked = document.querySelector('.weeks .mark .files'); if (marked) put(marked, ['Slides']);
 }"""
@@ -113,6 +114,21 @@ def test_upload_links_come_and_go_with_the_address(open_page, course):  # noqa: 
         page.go_back()
         page.locator("#how").wait_for(state="hidden")
         assert shown.count() == 0 and dash.count() == before
+
+
+@every_theme
+def test_holidays_have_their_own_color(open_page, theme):  # noqa: F811
+    from test_display import SCREENS
+    colors = set()
+    for course in COURSES:
+        page = open_page(SCREENS[13], theme, course)
+        look = "all => [...new Set(all.map(e => getComputedStyle(e).color))]"
+        mine = page.locator(".weeks .holiday").evaluate_all(look)
+        others = page.locator(".weeks th, .weeks td, .weeks strong, .weeks .muted, .weeks .of, main a").evaluate_all(look)
+        assert len(mine) == 1 and mine[0] not in others, course
+        colors.update(mine)
+        assert all(text.startswith("Holiday: ") for text in page.locator(".weeks .holiday").all_inner_texts()), "the word says it too, not only the color"
+    assert len(colors) == 1, "the same color on both pages"
 
 
 @every_course

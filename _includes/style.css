@@ -7,6 +7,7 @@
   --line: #e6e8ea;
   --tint: #eaf2f5;
   --tint-warm: #fbf2e0;
+  --holiday: #6b2f8c;
   --link: #165c77;
   --link-hover: #0c3b4e;
 }
@@ -19,6 +20,7 @@
     --line: #2a3238;
     --tint: #1c2a31;
     --tint-warm: #2c2618;
+    --holiday: #d5b3f0;
     --link: #74bfdb;
     --link-hover: #a5d9ec;
   }
@@ -134,7 +136,7 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .weeks .of { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .weeks strong { display: block; margin-bottom: 3px; font-size: 1.0625rem; }
 .weeks .muted { display: block; font-size: 0.9375rem; line-height: 1.6; }
-.weeks .holiday { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.weeks .holiday { display: block; color: var(--holiday); font-size: 0.875rem; line-height: 1.6; }
 .weeks strong ~ .holiday, .weeks .muted ~ .holiday { margin-top: 6px; }
 .weeks .holiday + .holiday { margin-top: 0; }
 .weeks .files { padding-left: 16px; font-size: 0.9375rem; }
@@ -142,7 +144,7 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .weeks .files a[hidden] { display: none; }
 .weeks .mark { margin: 8px -18px; padding: 16px 18px 16px 14px; border: 0; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--tint); }
 .weeks .mark + tr { border-top-color: transparent; }
-.weeks .mark .muted, .weeks .mark .holiday, .weeks .mark .of, .weeks .mark .files { color: var(--ink); }
+.weeks .mark .muted, .weeks .mark .of, .weeks .mark .files { color: var(--ink); }
 .weeks .mark a { color: var(--heading); }
 @media (max-width: 62.5em) { .weeks .mark { margin: 8px -12px; padding: 16px 12px 16px 8px; } }
 .weeks .exam { --accent: var(--link); }
@@ -293,6 +295,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .menu-button[aria-expanded="true"] i::before, .menu-button[aria-expanded="true"] i::after { background: ButtonText; }
 }
 @media print {
-  :root { color-scheme: light; --tint: #fff; --tint-warm: #fff; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #4f575e; --link: #165c77; }
+  :root { color-scheme: light; --tint: #fff; --tint-warm: #fff; --bg: #fff; --ink: #33383d; --heading: #1d2125; --muted: #4f575e; --holiday: #6b2f8c; --link: #165c77; }
   .masthead ul, .menu-button, .pause, .skip, .upload, .how { display: none !important; }
 }
