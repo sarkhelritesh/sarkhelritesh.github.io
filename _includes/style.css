@@ -137,6 +137,7 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .weeks strong { display: block; margin-bottom: 3px; font-size: 1.0625rem; }
 .weeks .muted { display: block; font-size: 0.9375rem; line-height: 1.6; }
 .weeks .paper { display: block; margin-top: 6px; color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
+.weeks .paper span { display: inline-block; }
 .weeks .holiday { display: block; color: var(--holiday); font-size: 0.875rem; line-height: 1.6; }
 .weeks strong ~ .holiday, .weeks .muted ~ .holiday, .weeks .paper ~ .holiday { margin-top: 6px; }
 .weeks .holiday + .holiday { margin-top: 0; }

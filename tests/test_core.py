@@ -237,7 +237,7 @@ def test_holidays_appear_in_the_right_lecture_week(page, course, wanted):
     page.goto(course)
     found = {}
     for row in page.locator(".weeks tbody tr").all():
-        days = [re.match(r"Holiday: (\w{3} \d+ \w{3}), .+", h).group(1) for h in row.locator(".holiday").all_inner_texts()]
+        days = [re.match(r"Holiday: (\w{3} \d+ \w{3}), .+", h).group(1) for h in row.locator(".holiday:not(.fest)").all_inner_texts()]
         if days:
             found[" ".join(row.locator("th").inner_text().split()).removeprefix("Week of ")] = days
     assert found == wanted

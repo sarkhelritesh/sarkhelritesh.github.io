@@ -11,8 +11,8 @@ Location: CSE 120
 
 Both are free to read, from the authors themselves.
 
-- [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) by Daniel Jurafsky and James H. Martin, 3rd edition draft. Covers tokens, embeddings, Transformers, pretraining and post-training.
-- [Foundations of Large Language Models](https://arxiv.org/abs/2501.09223) by Tong Xiao and Jingbo Zhu. Covers training at scale, long context, alignment, inference and reasoning.
+- [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) by Daniel Jurafsky and James H. Martin, 3rd edition draft
+- [Foundations of Large Language Models](https://arxiv.org/abs/2501.09223) by Tong Xiao and Jingbo Zhu
 
 ## Syllabus
 

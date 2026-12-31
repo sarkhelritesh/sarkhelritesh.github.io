@@ -98,6 +98,8 @@ def test_schedule_layout(open_page, screen, theme, showing):  # noqa: F811
         for column in (True, False):  # papers, then slides and uploads
             spots = sorted((a for a in seen["links"] if a["paper"] == column), key=lambda a: a["top"])
             for a, b in zip(spots, spots[1:]):
+                if abs(a["top"] - b["top"]) < 2 and max(a["left"], b["left"]) - min(a["right"], b["right"]) >= 6:
+                    continue  # beside each other on one line of text
                 assert b["top"] + b["height"] / 2 - (a["top"] + a["height"] / 2) >= 24, f"{where}: {a['text']} and {b['text']} are too close"
 
 
@@ -128,7 +130,7 @@ def test_holidays_have_their_own_color(open_page, theme):  # noqa: F811
         others = page.locator(".weeks th, .weeks td, .weeks strong, .weeks .muted, .weeks .of, main a").evaluate_all(look)
         assert len(mine) == 1 and mine[0] not in others, course
         colors.update(mine)
-        assert all(text.startswith("Holiday: ") for text in page.locator(".weeks .holiday").all_inner_texts()), "the word says it too, not only the color"
+        assert all(text.startswith(("Holiday: ", "Fest: ")) for text in page.locator(".weeks .holiday").all_inner_texts()), "the word says it too, not only the color"
     assert len(colors) == 1, "the same color on both pages"
 
 
@@ -157,16 +159,16 @@ def test_every_uploaded_slide_is_on_the_page(course):
         assert f"/{COURSES[course]}/{week}/{f.name}" in links, f"{f.name} is missing from the page"
 
 
-def test_each_topic_links_to_one_paper(browser, base_url):
+def test_each_topic_links_to_two_papers(browser, base_url):
     page = browser.new_page()
     page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
     rows = page.locator(".weeks tbody tr:not(.mark)").filter(has=page.locator("strong"))
     papers = page.locator(".weeks .paper a")
-    assert rows.count() == papers.count() == 10
+    assert rows.count() == 10 and papers.count() == 20
     for row in rows.all():
-        assert row.locator(".paper a").count() == 1, row.inner_text()
+        assert row.locator(".paper a").count() == 2, row.inner_text()
     links = papers.evaluate_all("all => all.map(a => a.href)")
-    assert len(set(links)) == len(links) and all(re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{5}", link) for link in links), links
+    assert len(set(links)) == len(links) and all(re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}", link) for link in links), links
     assert all(len(name) <= 30 for name in papers.all_inner_texts()), "short names in the schedule"
     assert all(re.fullmatch(r".+ \(.+, 20\d\d\)", full) for full in papers.evaluate_all("all => all.map(a => a.title)"))
     page.close()
@@ -188,7 +190,7 @@ def test_holidays_show_only_their_date_and_name(browser, base_url, course):
               "Tue 23 Mar, Holi / Dolyatra", "Fri 26 Mar, Good Friday"]
     page = browser.new_page()
     page.goto(base_url + course)
-    assert page.locator(".weeks .holiday").all_inner_texts() == [f"Holiday: {h}" for h in listed]
+    assert page.locator(".weeks .holiday:not(.fest)").all_inner_texts() == [f"Holiday: {h}" for h in listed]
     page.close()
 
 
@@ -197,3 +199,20 @@ def test_advanced_ml_says_where_classes_are(browser, base_url):
     page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
     assert page.locator("main h1 ~ p").first.inner_text().splitlines()[-1] == "Location: CSE 120"
     page.close()
+
+
+@every_course
+def test_festivals_are_in_the_right_week(browser, base_url, course):
+    """Friday to Sunday, from the academic calendar"""
+    page = browser.new_page()
+    page.goto(base_url + course)
+    found = [(int(row.locator("th").inner_text().split()[2]), row.locator(".fest").inner_text())
+             for row in page.locator(".weeks tbody tr").filter(has=page.locator(".fest")).all()]
+    assert [text for _, text in found] == ["Fest: Fri 15 to Sun 17 Jan, Techno-Management Festival (Kshitij)", "Fest: Fri 22 to Sun 24 Jan, Spring Fest"]
+    assert [day for day, _ in found] == ([13, 20] if "advanced" in course else [11, 18])
+    page.close()
+
+
+def test_festivals_do_not_count_as_holidays():
+    """The slide request emails skip every day in holidays.yml, so a festival there would delay them."""
+    assert "2027-01-15" not in (ROOT / "_data/holidays.yml").read_text() and "2027-01-22" not in (ROOT / "_data/holidays.yml").read_text()

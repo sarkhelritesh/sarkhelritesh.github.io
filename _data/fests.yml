@@ -1,0 +1,10 @@
+# Student festivals in the Spring 2027 semester, shown like the holidays on the course schedules.
+# Dates are from the academic calendar for 2026-27: https://www.iitkgp.ac.in/academic-calendar-ug
+# Keep these out of holidays.yml: classes still run, and the slide request emails skip the days listed there.
+
+- from: 2027-01-15
+  to: 2027-01-17
+  name: Techno-Management Festival (Kshitij)
+- from: 2027-01-22
+  to: 2027-01-24
+  name: Spring Fest
