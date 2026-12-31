@@ -1,6 +1,8 @@
 """Checks that don't depend on the screen: links, icons and the illustration's animation."""
 import gzip
 import re
+from html import unescape
+from urllib.parse import unquote
 from urllib.parse import urlsplit
 
 import pytest
@@ -19,6 +21,7 @@ def test_internal_links_and_files_exist(file):
     for several in re.findall(r'srcset="([^"]*)"', html):
         urls += [one.split()[0] for one in several.split(",")]
     for url in urls:
+        url = unquote(unescape(url))  # file names can have spaces and symbols
         target = SITE / urlsplit(url).path.lstrip("/")
         if not (target / "index.html" if url.endswith("/") else target).is_file():
             missing.append(url)

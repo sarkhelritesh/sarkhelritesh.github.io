@@ -10,6 +10,6 @@ CS60073, Spring 2027, IIT Kharagpur
 
 Classes are on Wednesdays, Thursdays and Fridays, and each week is listed by its Wednesday. This schedule is tentative and may change. It follows the [IIT Kharagpur academic calendar](https://www.iitkgp.ac.in/academic-calendar-ug).
 
-{% include years.html groups=site.data.advanced_ml_schedule kind="weeks" %}
+{% include schedule.html weeks=site.data.advanced_ml_schedule folder="slides/advanced-machine-learning" %}
 
 [All courses](/courses/)

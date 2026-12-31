@@ -1,68 +1,56 @@
 # Lecture schedule on the Advanced Machine Learning syllabus page.
-# year is the Wednesday of the week, the first class day; text is the topic; track is what will be covered.
-# mark: exam or project highlights the week.
+# week is the Wednesday, the first class day. covers is optional.
+# mark: exam or project highlights the week. Exam weeks have no slides.
 # Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
+#
+# Slides: any PDF or PowerPoint file in slides/advanced-machine-learning/<week>/, such as
+# slides/advanced-machine-learning/6-jan/, shows up in that week's row by itself.
 
-- year: "6 Jan"
-  items:
-    - text: "**Transformers**"
-      track: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs, attention, the Transformer architecture, a worked example from start to finish"
-- year: "13 Jan"
-  items:
-    - text: "**Large language models I**"
-      track: "Families of Transformer models, what makes an LLM, mixture of experts, multi-head, multi-query and grouped-query attention"
-- year: "20 Jan"
-  items:
-    - text: "**Large language models II**"
-      track: "Position embeddings (RoPE and its variants), context length, temperature, sampling strategies"
-- year: "27 Jan"
-  items:
-    - text: "**LLM training**"
-      track: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
-- year: "3 Feb"
-  items:
-    - text: "**Reinforcement learning for LLMs**"
-      track: "Notation, reward design, policy gradients and their limits, preference tuning with PPO"
-- year: "10 Feb"
-  items:
-    - text: "**LLM systems**"
-      track: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
-- year: "17 Feb"
+- week: 6 Jan
+  topic: Transformers
+  covers: "Language tasks and background, tokenization, word embeddings, word2vec, RNNs and LSTMs, attention, the Transformer architecture, a worked example from start to finish"
+- week: 13 Jan
+  topic: Large language models I
+  covers: "Families of Transformer models, what makes an LLM, mixture of experts, multi-head, multi-query and grouped-query attention"
+- week: 20 Jan
+  topic: Large language models II
+  covers: "Position embeddings (RoPE and its variants), context length, temperature, sampling strategies"
+- week: 27 Jan
+  topic: LLM training
+  covers: "Pretraining, supervised fine-tuning, parameter-efficient fine-tuning with LoRA, preference tuning (RLHF, DPO), distillation"
+- week: 3 Feb
+  topic: Reinforcement learning for LLMs
+  covers: "Notation, reward design, policy gradients and their limits, preference tuning with PPO"
+- week: 10 Feb
+  topic: LLM systems
+  covers: "Distributed training, inference optimization, KV caching, speculative decoding, efficient kernels, FlashAttention, hardware trade-offs"
+- week: 17 Feb
   mark: project
-  items:
-    - text: "**Term project**"
-      track: "Details to be announced"
-- year: "24 Feb"
+  topic: Term project
+  covers: "Details to be announced"
+- week: 24 Feb
   mark: exam
-  items:
-    - text: "**Mid-semester examinations**"
-      track: "22 February to 5 March, as set in the academic calendar"
-- year: "10 Mar"
-  items:
-    - text: "**AI agents**"
-      track: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
-- year: "17 Mar"
-  items:
-    - text: "**LLM evaluation**"
-      track: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
-- year: "24 Mar"
-  items:
-    - text: "**Reasoning models**"
-      track: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
-- year: "31 Mar"
-  items:
-    - text: "To be announced"
-- year: "7 Apr"
+  topic: Mid-semester examinations
+  covers: "22 February to 5 March, as set in the academic calendar"
+- week: 10 Mar
+  topic: AI agents
+  covers: "Tool calling, the Model Context Protocol (MCP), memory and retrieval, context compaction, improving the agent harness, coding agents, skills and plugins"
+- week: 17 Mar
+  topic: LLM evaluation
+  covers: "LLMs as judges, good practice, biases and pitfalls, evaluating agents, benchmarks"
+- week: 24 Mar
+  topic: Reasoning models
+  covers: "Reasoning in LLMs, training for it with GRPO and verifiable rewards (RLVR)"
+- week: 31 Mar
+  topic: To be announced
+- week: 7 Apr
   mark: project
-  items:
-    - text: "**Term project**"
-      track: "Details to be announced"
-- year: "14 Apr"
-  items:
-    - text: "**Trending topics**"
-      track: "Multimodal models, review of the course, closing discussion"
-- year: "21 Apr"
+  topic: Term project
+  covers: "Details to be announced"
+- week: 14 Apr
+  topic: Trending topics
+  covers: "Multimodal models, review of the course, closing discussion"
+- week: 21 Apr
   mark: exam
-  items:
-    - text: "**End-semester examinations**"
-      track: "20 to 30 April, as set in the academic calendar"
+  topic: End-semester examinations
+  covers: "20 to 30 April, as set in the academic calendar"

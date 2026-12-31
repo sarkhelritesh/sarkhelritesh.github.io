@@ -174,12 +174,12 @@ def test_publications(page):
 
 def test_every_listed_course_syllabus_opens(page):
     page.goto("/courses/")
-    count = page.get_by_role("link", name=re.compile("^Syllabus")).count()
+    count = page.get_by_role("link", name=re.compile("^(Tentative )?Syllabus")).count()
     assert count >= 1
     for i in range(count):
         page.goto("/courses/")
-        link = page.get_by_role("link", name=re.compile("^Syllabus")).nth(i)
-        course = link.get_attribute("aria-label").removeprefix("Syllabus for ")
+        link = page.get_by_role("link", name=re.compile("^(Tentative )?Syllabus")).nth(i)
+        course = link.get_attribute("aria-label").removeprefix("Tentative ").removeprefix("Syllabus for ")
         if not link.get_attribute("href").startswith("/"):
             assert link.get_attribute("href").startswith("https://"), course  # kept on another site
             continue
@@ -191,19 +191,44 @@ def test_every_listed_course_syllabus_opens(page):
         page.wait_for_url("**/courses/")
 
 
+def test_spring_2027_syllabi_are_marked_tentative(page):
+    page.goto("/courses/")
+    for heading in page.locator("main h2").all():
+        wanted = "Tentative Syllabus" if "Spring 2027" in heading.inner_text() else "Syllabus"
+        links = heading.locator("xpath=following-sibling::ul[1]").locator("a").all_inner_texts()
+        assert links and set(links) == {wanted}
+
+
+AML = "/courses/spring-2027/advanced-machine-learning/"
+
+
 def test_advanced_ml_schedule_matches_the_academic_calendar(page):
-    page.goto("/courses/spring-2027/advanced-machine-learning/")
-    weeks = page.locator(".weeks > div")
-    dates = weeks.locator("dt").all_inner_texts()
-    dates = [" ".join(d.split()) for d in dates]
+    page.goto(AML)
+    dates = [" ".join(d.split()) for d in page.locator(".weeks tbody th").all_inner_texts()]
     assert len(dates) == 15 and dates[0] == "Week of 6 Jan" and dates[-2] == "Week of 14 Apr"
     for date in dates:
         day = datetime.datetime.strptime(date + " 2027", "Week of %d %b %Y")
         assert day.weekday() == 2, f"{date} is not a Wednesday"
-    marked = [(" ".join(e.locator("dt").inner_text().split()), e.locator("dd strong").inner_text()) for e in page.locator(".weeks .mark").all()]
+    marked = [(" ".join(e.locator("th").inner_text().split()), e.locator("strong").inner_text()) for e in page.locator(".weeks .mark").all()]
     assert marked == [("Week of 17 Feb", "Term project"), ("Week of 24 Feb", "Mid-semester examinations"),
                       ("Week of 7 Apr", "Term project"), ("Week of 21 Apr", "End-semester examinations")]
     assert page.locator("meta[name=robots]").get_attribute("content").startswith("index")
+
+
+def test_upload_links_lead_to_github_and_stay_out_of_sight(page):
+    """GitHub decides who may upload. This page only links there and never asks for a password or code."""
+    page.goto(AML)
+    upload = page.locator(".upload")
+    assert upload.count() == 13, "every week except the two examination periods"
+    assert not upload.filter(visible=True).count() and not page.locator("#how").is_visible()
+    assert page.locator("main input, main form").count() == 0
+    page.goto(AML + "#upload")
+    page.locator("#how").wait_for()
+    assert upload.filter(visible=True).count() == 13
+    place = "https://github.com/sarkhelritesh/sarkhelritesh.github.io/upload/master/slides/advanced-machine-learning/"
+    folders = [a.removeprefix(place) for a in upload.evaluate_all("all => all.map(a => a.href)")]
+    assert folders[0] == "6-jan" and len(set(folders)) == 13 and all(re.fullmatch(r"\d+-[a-z]{3}", f) for f in folders)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def test_menu_pages_are_fetched_ahead(page):
@@ -226,7 +251,7 @@ def test_courses_share_one_format(page):
     page.goto("/courses/")
     assert page.locator("main li strong a").count() == 0, "links follow the name; they are not on it"
     for text in page.locator("main li").all_inner_texts():
-        assert re.fullmatch(r".+ \(CS\d{5}\)( · Syllabus)?", text.strip()), text
+        assert re.fullmatch(r".+ \(CS\d{5}\)( · (Tentative )?Syllabus)?", text.strip()), text
 
 
 def test_blogs_are_grouped_by_month_newest_first(page):

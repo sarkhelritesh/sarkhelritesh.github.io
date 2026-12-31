@@ -1,0 +1,47 @@
+{%- comment -%}
+Week-by-week schedule. Files in <folder>/<week>/ are listed under Slides by themselves.
+Adding #upload to the page address shows an Upload link in each week. The link opens GitHub,
+which does the real check: only someone signed in with access to this site can add a file.
+{%- endcomment -%}
+<div class="how" id="how" hidden>
+<p>To add slides, choose <strong>Upload</strong> next to a week, drop in a PDF or PowerPoint file, and press <strong>Commit changes</strong>. They appear here in a minute or two. GitHub checks that it is you.</p>
+</div>
+<table class="weeks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Week</th><th role="columnheader" scope="col">Topic</th><th class="files" role="columnheader" scope="col">Slides</th></tr></thead>
+<tbody role="rowgroup">
+{%- for w in include.weeks %}
+{%- assign key = w.week | downcase | replace: " ", "-" %}
+{%- capture place %}/{{ include.folder }}/{{ key }}/{% endcapture %}
+{%- assign count = 0 %}
+{%- capture links %}
+{%- assign found = site.static_files | where_exp: "f", "f.path contains place" | sort: "path" %}
+{%- assign shown = "" | split: "" %}
+{%- for f in found %}{% assign ext = f.extname | downcase %}{% if ext == ".pdf" or ext == ".pptx" or ext == ".ppt" %}{% assign shown = shown | push: f %}{% endif %}{% endfor %}
+{%- for f in shown %}{% assign ext = f.extname | downcase | remove: "." | upcase %}{% capture label %}Slides{% if shown.size > 1 %} {{ forloop.index }}{% endif %}{% endcapture %}{% assign file = f.name | url_encode | replace: "+", "%20" %}<a href="{{ place | append: file | relative_url }}" aria-label="{{ label }} for the week of {{ w.week }}, {{ w.topic | escape }} ({{ ext }})">{{ label }}</a>{% endfor %}
+{%- endcapture %}
+<tr role="row"{% if w.mark %} class="mark {{ w.mark }}"{% endif %}>
+<th role="rowheader" scope="row"><span class="of">Week of</span> {{ w.week }}</th>
+<td role="cell"{% if w.mark == "exam" %} colspan="2"{% endif %}>{% if w.covers or w.mark %}<strong>{{ w.topic }}</strong>{% else %}{{ w.topic }}{% endif %}{% if w.covers %}<span class="muted">{{ w.covers }}</span>{% endif %}</td>
+{%- unless w.mark == "exam" %}
+{%- assign tidy = links | strip %}
+<td class="files{% if tidy == "" %} empty{% endif %}" role="cell">{% if tidy == "" %}<span class="none"><span aria-hidden="true">&ndash;</span><span class="sr">Not posted yet</span></span>{% else %}{{ tidy }}{% endif %}<a class="upload" hidden href="{{ site.github_upload }}/{{ include.folder }}/{{ key }}" aria-label="Upload slides for the week of {{ w.week }}">Upload</a></td>
+{%- endunless %}
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+<script>
+  (function () {
+    function show() {
+      var on = location.hash === '#upload';
+      document.getElementById('how').hidden = !on;
+      document.querySelectorAll('.upload').forEach(function (link) {
+        link.hidden = !on;
+        var cell = link.parentNode, none = cell.querySelector('.none');
+        if (none) { none.hidden = on; cell.classList.toggle('empty', !on); }
+      });
+    }
+    addEventListener('hashchange', show);
+    show();
+  })();
+</script>

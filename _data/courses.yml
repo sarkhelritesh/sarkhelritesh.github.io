@@ -1,8 +1,10 @@
 # Courses page. The newest term goes first.
 # Each course needs a name. Optional: code, syllabus (a page here or on another site), note.
+# A term with tentative: true labels its links "Tentative Syllabus".
 # Syllabus pages are in the syllabi folder.
 
 - term: Spring 2027 (upcoming), IIT Kharagpur
+  tentative: true
   courses:
     - name: Advanced Machine Learning
       code: CS60073

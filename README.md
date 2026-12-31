@@ -14,6 +14,8 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Blogs | `_data/blogs.yml` (newest first) |
 | Rufus and Alexa+ pages | `rufus.md`, `alexa-plus.md`; their links are in `_data/products.yml` |
 | Syllabus pages | the files in `syllabi/` |
+| Advanced ML schedule | `_data/advanced_ml_schedule.yml` |
+| Advanced ML slides | open the syllabus page with `#upload` at the end of its address, or add files to `slides/advanced-machine-learning/<week>/` |
 | Projects, talks | the `.md` file with that name. For a dated entry, put the date on one line and `: ` plus the text on the next |
 | Visitor statistics | `google_analytics` and `microsoft_clarity` in `_config.yml` |
 | Photo | `assets/img/ritesh-sarkhel.jpg` (square, 800 px or larger), with 300 px and 450 px copies named `-300.jpg` and `-450.jpg` for the side panel |

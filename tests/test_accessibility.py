@@ -274,3 +274,13 @@ def test_printing(open_page, path):
     page.emulate_media(media="print")
     assert page.locator("main").is_visible()
     assert not page.locator(".menu-button, .pause, .masthead ul").filter(visible=True).count()
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_upload_view_is_accessible_too(open_page, theme, width):
+    page = open_page("/courses/spring-2027/advanced-machine-learning/#upload", color_scheme=theme, viewport={"width": width, "height": 800})
+    assert page.locator(".upload").first.is_visible()
+    result = Axe().run(page, options=OPTIONS)
+    assert not result.violations_count, result.generate_report()
+    assert page.evaluate(TEXT_PROBLEMS) == []
