@@ -134,12 +134,15 @@ main .years { display: block; border-bottom: 1px solid var(--line); }
 .weeks .of { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .weeks strong { display: block; margin-bottom: 3px; font-size: 1.0625rem; }
 .weeks .muted { display: block; font-size: 0.9375rem; line-height: 1.6; }
+.weeks .holiday { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.weeks strong ~ .holiday, .weeks .muted ~ .holiday { margin-top: 6px; }
+.weeks .holiday + .holiday { margin-top: 0; }
 .weeks .files { padding-left: 16px; font-size: 0.9375rem; }
 .weeks .files a { display: block; width: fit-content; margin-bottom: 6px; }
 .weeks .files a[hidden] { display: none; }
 .weeks .mark { margin: 8px -18px; padding: 16px 18px 16px 14px; border: 0; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--tint); }
 .weeks .mark + tr { border-top-color: transparent; }
-.weeks .mark .muted, .weeks .mark .of, .weeks .mark .files { color: var(--ink); }
+.weeks .mark .muted, .weeks .mark .holiday, .weeks .mark .of, .weeks .mark .files { color: var(--ink); }
 .weeks .mark a { color: var(--heading); }
 @media (max-width: 62.5em) { .weeks .mark { margin: 8px -12px; padding: 16px 12px 16px 8px; } }
 .weeks .exam { --accent: var(--link); }

@@ -229,6 +229,22 @@ def test_agentic_ai_schedule_matches_the_academic_calendar(page):
     assert marked == [("Week of 22 Feb", "Mid-semester examinations"), ("Week of 19 Apr", "End-semester examinations")]
 
 
+@pytest.mark.parametrize("course,wanted", [
+    (AML, {"27 Jan": ["Tue 26 Jan"], "10 Feb": ["Thu 11 Feb"], "10 Mar": ["Wed 10 Mar"], "24 Mar": ["Tue 23 Mar", "Fri 26 Mar"]}),
+    (AGENTIC, {"25 Jan": ["Tue 26 Jan"], "8 Feb": ["Thu 11 Feb"], "8 Mar": ["Wed 10 Mar"], "22 Mar": ["Tue 23 Mar", "Fri 26 Mar"]}),
+])
+def test_holidays_appear_in_the_right_lecture_week(page, course, wanted):
+    page.goto(course)
+    found = {}
+    for row in page.locator(".weeks tbody tr").all():
+        days = [re.match(r"Holiday: (\w{3} \d+ \w{3}), .+", h).group(1) for h in row.locator(".holiday").all_inner_texts()]
+        if days:
+            found[" ".join(row.locator("th").inner_text().split()).removeprefix("Week of ")] = days
+    assert found == wanted
+    size = "e => parseFloat(getComputedStyle(e).fontSize)"
+    assert page.locator(".holiday").first.evaluate(size) < page.locator(".weeks td").first.evaluate(size)
+
+
 def test_both_courses_have_the_same_examination_dates(page):
     dates = []
     for path in (AML, AGENTIC):
