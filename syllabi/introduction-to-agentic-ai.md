@@ -4,7 +4,8 @@ description: "Tentative week-by-week lecture schedule and readings for Introduct
 permalink: /courses/spring-2027/introduction-to-agentic-ai/
 section: /courses/
 ---
-CS60207, Spring 2027, IIT Kharagpur
+CS60207, Spring 2027, IIT Kharagpur<br>
+Location: CSE 119
 
 ## Syllabus
 

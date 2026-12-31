@@ -196,10 +196,12 @@ def test_holidays_show_only_their_date_and_name(browser, base_url, course):
     page.close()
 
 
-def test_advanced_ml_says_where_classes_are(browser, base_url):
+@every_course
+def test_the_page_says_where_classes_are(browser, base_url, course):
     page = browser.new_page()
-    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
-    assert page.locator("main h1 ~ p").first.inner_text().splitlines()[-1] == "Location: CSE 120"
+    page.goto(base_url + course)
+    room = "CSE 120" if "advanced" in course else "CSE 119"
+    assert page.locator("main h1 ~ p").first.inner_text().splitlines()[-1] == f"Location: {room}"
     page.close()
 
 

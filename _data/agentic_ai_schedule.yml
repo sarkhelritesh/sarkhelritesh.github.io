@@ -9,6 +9,7 @@
 
 - week: 4 Jan
   topic: "What Is an Agent?"
+  covers: "What makes a system an agent, a model working in a loop with tools, agent capabilities, the harness around the model, how agents are trained"
   reading:
     - title: "ReAct: Synergizing Reasoning and Acting in Language Models"
       authors: Yao et al.
@@ -22,6 +23,7 @@
       url: https://arxiv.org/abs/2309.02427
 - week: 11 Jan
   topic: "Tool Use"
+  covers: "Why agents need tools, describing and calling them, constrained decoding, the Model Context Protocol (MCP), combining several calls, evaluating tool use"
   reading:
     - title: "Toolformer: Language Models Can Teach Themselves to Use Tools"
       authors: Schick et al.
@@ -35,6 +37,7 @@
       url: https://arxiv.org/abs/2305.15334
 - week: 18 Jan
   topic: "Context Management for Long-Context Agents"
+  covers: "Why an agent's context keeps growing, efficient attention, position encodings, prompt and KV caching, context compaction"
   reading:
     - title: "Lost in the Middle: How Language Models Use Long Contexts"
       authors: Liu et al.
@@ -48,6 +51,7 @@
       url: https://arxiv.org/abs/2310.08560
 - week: 25 Jan
   topic: "Skills and Memory"
+  covers: "How memory and skills differ, written and learned skills, storing and retrieving past experience, keeping skills up to date"
   reading:
     - title: "Voyager: An Open-Ended Embodied Agent with Large Language Models"
       authors: Wang et al.
@@ -61,6 +65,7 @@
       url: https://arxiv.org/abs/2304.03442
 - week: 1 Feb
   topic: "Planning, Task Decomposition, and Multi-Agent Coordination"
+  covers: "Breaking a long task into steps, ways to represent a plan, replanning along the way, separating planner and executor, multi-agent roles and their limits"
   reading:
     - title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
       authors: Yao et al.
@@ -74,6 +79,7 @@
       url: https://arxiv.org/abs/2308.00352
 - week: 8 Feb
   topic: "Training I: SFT Algorithms"
+  covers: "Agent trajectories as training data, choosing and formatting them, running the training, checking that it worked, moving on to RL"
   reading:
     - title: "Finetuned Language Models Are Zero-Shot Learners"
       authors: Wei et al.
@@ -98,6 +104,7 @@
   covers: "22 February to 5 March, as set in the academic calendar"
 - week: 8 Mar
   topic: "Training II: RL Algorithms"
+  covers: "Rewards and trajectories, expert iteration, policy gradients (REINFORCE), baselines and advantages, GRPO"
   reading:
     - title: "Proximal Policy Optimization Algorithms"
       authors: Schulman et al.
@@ -111,6 +118,7 @@
       url: https://arxiv.org/abs/2203.02155
 - week: 15 Mar
   topic: "Deep Research Agents"
+  covers: "What deep research agents do, benchmarks and evaluation, building the agent, retrieval for research questions"
   reading:
     - title: "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning"
       authors: Jin et al.
@@ -124,6 +132,7 @@
       url: https://arxiv.org/abs/2402.14207
 - week: 22 Mar
   topic: "Computer Use Agents"
+  covers: "Agents that work through browsers and desktops, benchmarks and evaluation, models, training, open problems"
   reading:
     - title: "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments"
       authors: Xie et al.
@@ -137,6 +146,7 @@
       url: https://arxiv.org/abs/2307.13854
 - week: 29 Mar
   topic: "Agent Safety"
+  covers: "How agents fail, threat models, red teaming, sandboxing, handling credentials, monitoring, evaluating safety"
   reading:
     - title: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
       authors: Greshake et al.
@@ -157,6 +167,7 @@
   covers: "Details to be announced"
 - week: 12 Apr
   topic: "Agentic Frameworks"
+  covers: "Agents compared with workflows, orchestration, saving and resuming progress, testing, monitoring with traces, the OpenHands SDK"
   reading:
     - title: "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation"
       authors: Wu et al.
