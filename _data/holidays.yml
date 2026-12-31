@@ -1,6 +1,6 @@
 # IIT Kharagpur holidays that fall in the Spring 2027 semester, shown in small print on the course schedules.
 # Copied from the institute's 2027 list: https://www.iitkgp.ac.in/holidays
-# Each one appears in the matching lecture week by itself. note is optional.
+# Each one appears in the matching lecture week by itself.
 
 - date: 2027-01-26
   name: Republic Day
@@ -8,7 +8,6 @@
   name: Sri Panchami / Basant Panchami
 - date: 2027-03-10
   name: Id-ul-Fitr
-  note: date depends on the moon
 - date: 2027-03-23
   name: Holi / Dolyatra
 - date: 2027-03-26

@@ -170,3 +170,23 @@ def test_each_topic_links_to_one_paper(browser, base_url):
     assert all(len(name) <= 30 for name in papers.all_inner_texts()), "short names in the schedule"
     assert all(re.fullmatch(r".+ \(.+, 20\d\d\)", full) for full in papers.evaluate_all("all => all.map(a => a.title)"))
     page.close()
+
+
+def test_textbooks_come_first_and_are_free_from_their_authors(browser, base_url):
+    page = browser.new_page()
+    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
+    assert page.locator("main h2").all_inner_texts() == ["Textbooks", "Syllabus"]
+    books = page.locator("main h2:first-of-type ~ ul").first.locator("li a")
+    assert books.evaluate_all("all => all.map(a => a.href)") == ["https://web.stanford.edu/~jurafsky/slp3/", "https://arxiv.org/abs/2501.09223"]
+    page.close()
+
+
+@every_course
+def test_holidays_show_only_their_date_and_name(browser, base_url, course):
+    """Word for word from https://www.iitkgp.ac.in/holidays"""
+    listed = ["Tue 26 Jan, Republic Day", "Thu 11 Feb, Sri Panchami / Basant Panchami", "Wed 10 Mar, Id-ul-Fitr",
+              "Tue 23 Mar, Holi / Dolyatra", "Fri 26 Mar, Good Friday"]
+    page = browser.new_page()
+    page.goto(base_url + course)
+    assert page.locator(".weeks .holiday").all_inner_texts() == [f"Holiday: {h}" for h in listed]
+    page.close()
