@@ -7,6 +7,11 @@ section: /courses/
 CS60207, Spring 2027, IIT Kharagpur<br>
 Location: CSE 119
 
+## Textbooks
+
+- [Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3) by Antonio Gullí, Springer (paid)
+- [Reinforcement Learning from Human Feedback](https://rlhfbook.com/) by Nathan Lambert (free to read online)
+
 ## Syllabus
 
 Classes are on Mondays and Tuesdays, and each week is listed by its Monday. This schedule is tentative and may change. It follows the IIT Kharagpur [academic calendar](https://www.iitkgp.ac.in/academic-calendar-ug) and [holiday list](https://www.iitkgp.ac.in/holidays).

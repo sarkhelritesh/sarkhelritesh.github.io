@@ -176,12 +176,17 @@ def test_each_topic_links_to_two_papers(browser, base_url, course):
     page.close()
 
 
-def test_textbooks_come_first_and_are_free_from_their_authors(browser, base_url):
+@every_course
+def test_textbooks_come_first_and_link_to_their_author_or_publisher(browser, base_url, course):
+    listed = (["https://web.stanford.edu/~jurafsky/slp3/", "https://arxiv.org/abs/2501.09223"] if "advanced" in course
+              else ["https://link.springer.com/book/10.1007/978-3-032-01402-3", "https://rlhfbook.com/"])
     page = browser.new_page()
-    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
+    page.goto(base_url + course)
     assert page.locator("main h2").all_inner_texts() == ["Textbooks", "Syllabus"]
-    books = page.locator("main h2:first-of-type ~ ul").first.locator("li a")
-    assert books.evaluate_all("all => all.map(a => a.href)") == ["https://web.stanford.edu/~jurafsky/slp3/", "https://arxiv.org/abs/2501.09223"]
+    books = page.locator("main h2:first-of-type ~ ul").first.locator("li")
+    assert books.locator("a").evaluate_all("all => all.map(a => a.href)") == listed
+    if "advanced" not in course:
+        assert ["(paid)" in b for b in books.all_inner_texts()] == [True, False]
     page.close()
 
 
