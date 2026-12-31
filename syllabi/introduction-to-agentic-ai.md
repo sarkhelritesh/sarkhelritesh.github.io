@@ -9,8 +9,8 @@ Location: CSE 119
 
 ## Textbooks
 
-- [Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3) by Antonio Gullí, Springer (paid)
-- [Reinforcement Learning from Human Feedback](https://rlhfbook.com/) by Nathan Lambert (free to read online)
+- [Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3) by Antonio Gullí, Springer
+- [Reinforcement Learning from Human Feedback](https://rlhfbook.com/) by Nathan Lambert
 
 ## Syllabus
 

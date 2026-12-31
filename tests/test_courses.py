@@ -185,8 +185,7 @@ def test_textbooks_come_first_and_link_to_their_author_or_publisher(browser, bas
     assert page.locator("main h2").all_inner_texts() == ["Textbooks", "Syllabus"]
     books = page.locator("main h2:first-of-type ~ ul").first.locator("li")
     assert books.locator("a").evaluate_all("all => all.map(a => a.href)") == listed
-    if "advanced" not in course:
-        assert ["(paid)" in b for b in books.all_inner_texts()] == [True, False]
+    assert not any("(" in b for b in books.all_inner_texts())
     page.close()
 
 
