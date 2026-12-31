@@ -17,11 +17,11 @@ which does the real check: only someone signed in with access to this site can a
 {%- assign found = site.static_files | where_exp: "f", "f.path contains place" | sort: "path" %}
 {%- assign shown = "" | split: "" %}
 {%- for f in found %}{% assign ext = f.extname | downcase %}{% if ext == ".pdf" or ext == ".pptx" or ext == ".ppt" %}{% assign shown = shown | push: f %}{% endif %}{% endfor %}
-{%- for f in shown %}{% assign ext = f.extname | downcase | remove: "." | upcase %}{% capture label %}Slides{% if shown.size > 1 %} {{ forloop.index }}{% endif %}{% endcapture %}{% assign file = f.name | url_encode | replace: "+", "%20" %}<a href="{{ place | append: file | relative_url }}" aria-label="{{ label }} for the week of {{ w.week }}, {{ w.topic | escape }} ({{ ext }})">{{ label }}</a>{% endfor %}
+{%- for f in shown %}{% assign ext = f.extname | downcase | remove: "." | upcase %}{% capture label %}Slides{% if shown.size > 1 %} {{ forloop.index }}{% endif %}{% endcapture %}{% assign file = f.name | url_encode | replace: "+", "%20" %}<a href="{{ place | append: file | relative_url }}" aria-label="{{ label }} for the week of {{ w.week }}{% if w.topic %}, {{ w.topic | escape }}{% endif %} ({{ ext }})">{{ label }}</a>{% endfor %}
 {%- endcapture %}
 <tr role="row"{% if w.mark %} class="mark {{ w.mark }}"{% endif %}>
 <th role="rowheader" scope="row"><span class="of">Week of</span> {{ w.week }}</th>
-<td role="cell"{% if w.mark == "exam" %} colspan="2"{% endif %}>{% if w.covers or w.mark %}<strong>{{ w.topic }}</strong>{% else %}{{ w.topic }}{% endif %}{% if w.covers %}<span class="muted">{{ w.covers }}</span>{% endif %}</td>
+<td role="cell"{% if w.mark == "exam" %} colspan="2"{% endif %}>{% if w.topic == nil %}<span class="sr">Not announced yet</span>{% elsif w.covers or w.mark %}<strong>{{ w.topic }}</strong>{% else %}{{ w.topic }}{% endif %}{% if w.covers %}<span class="muted">{{ w.covers }}</span>{% endif %}</td>
 {%- unless w.mark == "exam" %}
 {%- assign tidy = links | strip %}
 <td class="files{% if tidy == "" %} empty{% endif %}" role="cell">{% if tidy == "" %}<span class="none"><span aria-hidden="true">&ndash;</span><span class="sr">Not posted yet</span></span>{% else %}{{ tidy }}{% endif %}<a class="upload" hidden href="{{ site.github_upload }}/{{ include.folder }}/{{ key }}" aria-label="Upload slides for the week of {{ w.week }}">Upload</a></td>

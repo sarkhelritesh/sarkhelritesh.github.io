@@ -215,19 +215,42 @@ def test_advanced_ml_schedule_matches_the_academic_calendar(page):
     assert page.locator("meta[name=robots]").get_attribute("content").startswith("index")
 
 
-def test_upload_links_lead_to_github_and_stay_out_of_sight(page):
+AGENTIC = "/courses/spring-2027/introduction-to-agentic-ai/"
+
+
+def test_agentic_ai_schedule_matches_the_academic_calendar(page):
+    page.goto(AGENTIC)
+    dates = [" ".join(d.split()) for d in page.locator(".weeks tbody th").all_inner_texts()]
+    assert len(dates) == 15 and dates[0] == "Week of 4 Jan" and dates[-2] == "Week of 12 Apr"
+    for date in dates:
+        day = datetime.datetime.strptime(date + " 2027", "Week of %d %b %Y")
+        assert day.weekday() == 0, f"{date} is not a Monday"
+    marked = [(" ".join(e.locator("th").inner_text().split()), e.locator("strong").inner_text()) for e in page.locator(".weeks .exam").all()]
+    assert marked == [("Week of 22 Feb", "Mid-semester examinations"), ("Week of 19 Apr", "End-semester examinations")]
+
+
+def test_both_courses_have_the_same_examination_dates(page):
+    dates = []
+    for path in (AML, AGENTIC):
+        page.goto(path)
+        dates.append(page.locator(".weeks .exam .muted").all_inner_texts())
+    assert dates[0] == dates[1] and len(dates[0]) == 2
+
+
+@pytest.mark.parametrize("course", [AML, AGENTIC])
+def test_upload_links_lead_to_github_and_stay_out_of_sight(page, course):
     """GitHub decides who may upload. This page only links there and never asks for a password or code."""
-    page.goto(AML)
+    page.goto(course)
     upload = page.locator(".upload")
     assert upload.count() == 13, "every week except the two examination periods"
     assert not upload.filter(visible=True).count() and not page.locator("#how").is_visible()
     assert page.locator("main input, main form").count() == 0
-    page.goto(AML + "#upload")
+    page.goto(course + "#upload")
     page.locator("#how").wait_for()
     assert upload.filter(visible=True).count() == 13
-    place = "https://github.com/sarkhelritesh/sarkhelritesh.github.io/upload/master/slides/advanced-machine-learning/"
+    place = "https://github.com/sarkhelritesh/sarkhelritesh.github.io/upload/master/slides/" + course.split("/")[-2] + "/"
     folders = [a.removeprefix(place) for a in upload.evaluate_all("all => all.map(a => a.href)")]
-    assert folders[0] == "6-jan" and len(set(folders)) == 13 and all(re.fullmatch(r"\d+-[a-z]{3}", f) for f in folders)
+    assert folders[0] in ("6-jan", "4-jan") and len(set(folders)) == 13 and all(re.fullmatch(r"\d+-[a-z]{3}", f) for f in folders)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 

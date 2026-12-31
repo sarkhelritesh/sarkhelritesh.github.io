@@ -31,7 +31,8 @@ def test_sitemap_lists_exactly_the_indexed_pages():
 
 def test_only_unfinished_pages_are_hidden_from_search():
     for path, html in PAGES.items():
-        assert ("noindex" in html) == ("Coming soon." in html), path
+        unfinished = "Coming soon." in html or html.count("Not announced yet") > 5
+        assert ("noindex" in html) == unfinished, path
     assert "noindex" in (SITE / "404.html").read_text()
 
 

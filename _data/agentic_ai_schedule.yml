@@ -1,0 +1,33 @@
+# Lecture schedule on the Introduction to Agentic AI syllabus page.
+# week is the Monday, the first class day.
+# Topics are blank for now. To fill one in, add these lines under its week:
+#   topic: Name of the topic
+#   covers: "What the lectures cover (optional)"
+# mark: exam or project highlights the week. Exam weeks have no slides.
+# Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
+# Once topics are in, delete the placeholder line in syllabi/introduction-to-agentic-ai.md.
+#
+# Slides: any PDF or PowerPoint file in slides/introduction-to-agentic-ai/<week>/, such as
+# slides/introduction-to-agentic-ai/4-jan/, shows up in that week's row by itself.
+
+- week: 4 Jan
+- week: 11 Jan
+- week: 18 Jan
+- week: 25 Jan
+- week: 1 Feb
+- week: 8 Feb
+- week: 15 Feb
+- week: 22 Feb
+  mark: exam
+  topic: Mid-semester examinations
+  covers: "22 February to 5 March, as set in the academic calendar"
+- week: 8 Mar
+- week: 15 Mar
+- week: 22 Mar
+- week: 29 Mar
+- week: 5 Apr
+- week: 12 Apr
+- week: 19 Apr
+  mark: exam
+  topic: End-semester examinations
+  covers: "20 to 30 April, as set in the academic calendar"
