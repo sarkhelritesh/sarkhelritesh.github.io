@@ -15,7 +15,7 @@ Personal website of Ritesh Sarkhel. GitHub Pages builds it with Jekyll on every 
 | Rufus and Alexa+ pages | `rufus.md`, `alexa-plus.md`; their links are in `_data/products.yml` |
 | Syllabus pages | the files in `syllabi/` |
 | Course schedules | `_data/advanced_ml_schedule.yml`, `_data/agentic_ai_schedule.yml` |
-| Reading list | the `reading` lines in `_data/advanced_ml_schedule.yml` |
+| Papers under the topics | the `reading` lines in `_data/advanced_ml_schedule.yml` |
 | Holidays on the schedules | `_data/holidays.yml` |
 | Course slides | open the syllabus page with `#upload` at the end of its address, or add files to `slides/<course>/<week>/` |
 | Projects, talks | the `.md` file with that name. For a dated entry, put the date on one line and `: ` plus the text on the next |

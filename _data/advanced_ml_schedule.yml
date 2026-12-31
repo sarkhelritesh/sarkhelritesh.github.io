@@ -3,7 +3,8 @@
 # mark: exam or project highlights the week. Exam weeks have no slides.
 # Weeks follow the IIT Kharagpur academic calendar for Spring 2027.
 #
-# reading (optional) puts a paper in the reading list below the schedule, under the same topic.
+# reading (optional) links a paper under the topic by its short name. The full title and authors show when
+# the mouse rests on the link.
 #
 # Slides: any PDF or PowerPoint file in slides/advanced-machine-learning/<week>/, such as
 # slides/advanced-machine-learning/6-jan/, shows up in that week's row by itself.
@@ -15,6 +16,7 @@
     title: "Attention Is All You Need"
     authors: Vaswani et al.
     year: 2017
+    short: Attention Is All You Need
     url: https://arxiv.org/abs/1706.03762
 - week: 13 Jan
   topic: Large language models I
@@ -23,6 +25,7 @@
     title: "Language Models are Few-Shot Learners"
     authors: Brown et al.
     year: 2020
+    short: GPT-3
     url: https://arxiv.org/abs/2005.14165
 - week: 20 Jan
   topic: Large language models II
@@ -31,6 +34,7 @@
     title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
     authors: Su et al.
     year: 2021
+    short: RoFormer
     url: https://arxiv.org/abs/2104.09864
 - week: 27 Jan
   topic: LLM training
@@ -39,6 +43,7 @@
     title: "LoRA: Low-Rank Adaptation of Large Language Models"
     authors: Hu et al.
     year: 2021
+    short: LoRA
     url: https://arxiv.org/abs/2106.09685
 - week: 3 Feb
   topic: Reinforcement learning for LLMs
@@ -47,6 +52,7 @@
     title: "Training language models to follow instructions with human feedback"
     authors: Ouyang et al.
     year: 2022
+    short: InstructGPT
     url: https://arxiv.org/abs/2203.02155
 - week: 10 Feb
   topic: LLM systems
@@ -55,6 +61,7 @@
     title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
     authors: Dao et al.
     year: 2022
+    short: FlashAttention
     url: https://arxiv.org/abs/2205.14135
 - week: 17 Feb
   mark: project
@@ -71,6 +78,7 @@
     title: "ReAct: Synergizing Reasoning and Acting in Language Models"
     authors: Yao et al.
     year: 2022
+    short: ReAct
     url: https://arxiv.org/abs/2210.03629
 - week: 17 Mar
   topic: LLM evaluation
@@ -79,6 +87,7 @@
     title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
     authors: Zheng et al.
     year: 2023
+    short: LLM-as-a-Judge
     url: https://arxiv.org/abs/2306.05685
 - week: 24 Mar
   topic: Reasoning models
@@ -87,6 +96,7 @@
     title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
     authors: DeepSeek-AI
     year: 2025
+    short: DeepSeek-R1
     url: https://arxiv.org/abs/2501.12948
 - week: 31 Mar
   topic: To be announced
@@ -101,6 +111,7 @@
     title: "Visual Instruction Tuning"
     authors: Liu et al.
     year: 2023
+    short: LLaVA
     url: https://arxiv.org/abs/2304.08485
 - week: 21 Apr
   mark: exam

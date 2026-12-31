@@ -43,7 +43,7 @@ MEASURE = """() => {
       row: box(r), week: box(week), weekText: textLeft(week), topic: box(topic), files: box(files), hasFiles: !!files, empty: !!files && files.classList.contains('empty') }; }),
     text: words.map(e => { const s = getComputedStyle(e), a = light(rgb(s.color)), b = light(behind(e)), r = e.getBoundingClientRect();
       return { text: e.textContent.trim().slice(0, 40), size: parseFloat(s.fontSize), ratio: (Math.max(a, b) + .05) / (Math.min(a, b) + .05), inside: r.left >= 0 && r.right <= innerWidth + 1 }; }),
-    links: [...document.querySelectorAll('.weeks a')].filter(e => e.checkVisibility()).map(e => ({ text: e.textContent, ...box(e), underlined: getComputedStyle(e).textDecorationLine.includes('underline') })),
+    links: [...document.querySelectorAll('.weeks a')].filter(e => e.checkVisibility()).map(e => ({ text: e.textContent, paper: !!e.closest('.paper'), ...box(e), underlined: getComputedStyle(e).textDecorationLine.includes('underline') })),
     sideways: document.documentElement.scrollWidth > innerWidth,
   };
 }"""
@@ -89,15 +89,16 @@ def test_schedule_layout(open_page, screen, theme, showing):  # noqa: F811
                 assert not r["files"] or r["topic"]["bottom"] <= r["files"]["top"] + 1, f"{where}: {r['name']}"
 
         # Links: shown only when they should be, underlined, easy to press and apart from each other
-        names = [a["text"] for a in seen["links"]]
+        names = [a["text"] for a in seen["links"] if not a["paper"]]
         marked = any("project" in r["mark"] for r in rows)
         assert names.count("Upload") == (13 if showing == "upload links" else 0), where
         if showing == "sample slides":
             assert sorted(set(names)) == ["Slides", "Slides 1", "Slides 2"] and len(names) == 3 + marked, where
         assert all(a["underlined"] for a in seen["links"]), where
-        spots = sorted(seen["links"], key=lambda a: a["top"])
-        for a, b in zip(spots, spots[1:]):
-            assert b["top"] + b["height"] / 2 - (a["top"] + a["height"] / 2) >= 24, f"{where}: {a['text']} and {b['text']} are too close"
+        for column in (True, False):  # papers, then slides and uploads
+            spots = sorted((a for a in seen["links"] if a["paper"] == column), key=lambda a: a["top"])
+            for a, b in zip(spots, spots[1:]):
+                assert b["top"] + b["height"] / 2 - (a["top"] + a["height"] / 2) >= 24, f"{where}: {a['text']} and {b['text']} are too close"
 
 
 @every_course
@@ -156,14 +157,16 @@ def test_every_uploaded_slide_is_on_the_page(course):
         assert f"/{COURSES[course]}/{week}/{f.name}" in links, f"{f.name} is missing from the page"
 
 
-def test_reading_list_has_one_paper_for_each_topic(browser, base_url):
+def test_each_topic_links_to_one_paper(browser, base_url):
     page = browser.new_page()
     page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
-    topics = page.locator(".weeks tbody tr:not(.mark) td:nth-child(2) strong").all_inner_texts()
-    papers = page.locator(".reading li")
-    assert papers.locator("strong").all_inner_texts() == topics, "the same topics, in the order they are taught"
-    links = papers.locator("a").evaluate_all("all => all.map(a => a.href)")
-    assert len(links) == len(set(links)) == len(topics)
-    assert all(re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{5}", link) for link in links), links
-    assert all(re.fullmatch(r".+, 20\d\d", by) for by in papers.locator(".muted").all_inner_texts())
+    rows = page.locator(".weeks tbody tr:not(.mark)").filter(has=page.locator("strong"))
+    papers = page.locator(".weeks .paper a")
+    assert rows.count() == papers.count() == 10
+    for row in rows.all():
+        assert row.locator(".paper a").count() == 1, row.inner_text()
+    links = papers.evaluate_all("all => all.map(a => a.href)")
+    assert len(set(links)) == len(links) and all(re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{5}", link) for link in links), links
+    assert all(len(name) <= 30 for name in papers.all_inner_texts()), "short names in the schedule"
+    assert all(re.fullmatch(r".+ \(.+, 20\d\d\)", full) for full in papers.evaluate_all("all => all.map(a => a.title)"))
     page.close()

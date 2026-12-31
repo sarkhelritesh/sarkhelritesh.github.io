@@ -1,6 +1,0 @@
-{%- comment -%} Papers from the reading lines of a schedule, in the order the topics are taught {%- endcomment -%}
-<ul class="reading">
-{%- for w in include.weeks %}{% if w.reading %}
-<li><strong>{{ w.topic }}</strong> <a href="{{ w.reading.url }}">{{ w.reading.title }}</a> <span class="muted">{{ w.reading.authors }}, {{ w.reading.year }}</span></li>
-{%- endif %}{% endfor %}
-</ul>
