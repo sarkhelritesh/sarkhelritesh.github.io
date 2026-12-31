@@ -225,8 +225,9 @@ def test_agentic_ai_schedule_matches_the_academic_calendar(page):
     for date in dates:
         day = datetime.datetime.strptime(date + " 2027", "Week of %d %b %Y")
         assert day.weekday() == 0, f"{date} is not a Monday"
-    marked = [(" ".join(e.locator("th").inner_text().split()), e.locator("strong").inner_text()) for e in page.locator(".weeks .exam").all()]
-    assert marked == [("Week of 22 Feb", "Mid-semester examinations"), ("Week of 19 Apr", "End-semester examinations")]
+    marked = [(" ".join(e.locator("th").inner_text().split()), e.locator("strong").inner_text()) for e in page.locator(".weeks .mark").all()]
+    assert marked == [("Week of 15 Feb", "Term project"), ("Week of 22 Feb", "Mid-semester examinations"),
+                      ("Week of 5 Apr", "Term project"), ("Week of 19 Apr", "End-semester examinations")]
 
 
 @pytest.mark.parametrize("course,wanted", [
