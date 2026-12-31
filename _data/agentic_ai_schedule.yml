@@ -111,11 +111,11 @@
       year: 2017
       short: PPO
       url: https://arxiv.org/abs/1707.06347
-    - title: "Training language models to follow instructions with human feedback"
-      authors: Ouyang et al.
-      year: 2022
-      short: InstructGPT
-      url: https://arxiv.org/abs/2203.02155
+    - title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+      authors: Shao et al.
+      year: 2024
+      short: DeepSeekMath
+      url: https://arxiv.org/abs/2402.03300
 - week: 15 Mar
   topic: "Deep Research Agents"
   covers: "What deep research agents do, benchmarks and evaluation, building the agent, retrieval for research questions"
