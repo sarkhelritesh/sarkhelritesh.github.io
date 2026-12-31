@@ -36,7 +36,7 @@
       short: Gorilla
       url: https://arxiv.org/abs/2305.15334
 - week: 18 Jan
-  topic: "Context Management for Long-Context Agents"
+  topic: "Long-Context Agents"
   covers: "Why an agent's context keeps growing, efficient attention, position encodings, prompt and KV caching, context compaction"
   reading:
     - title: "Lost in the Middle: How Language Models Use Long Contexts"
