@@ -4,7 +4,8 @@ description: "Tentative syllabus and week-by-week lecture schedule and readings 
 permalink: /courses/spring-2027/advanced-machine-learning/
 section: /courses/
 ---
-CS60073, Spring 2027, IIT Kharagpur
+CS60073, Spring 2027, IIT Kharagpur<br>
+Location: CSE 120
 
 ## Textbooks
 

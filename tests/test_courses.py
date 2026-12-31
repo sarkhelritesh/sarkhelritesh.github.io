@@ -190,3 +190,10 @@ def test_holidays_show_only_their_date_and_name(browser, base_url, course):
     page.goto(base_url + course)
     assert page.locator(".weeks .holiday").all_inner_texts() == [f"Holiday: {h}" for h in listed]
     page.close()
+
+
+def test_advanced_ml_says_where_classes_are(browser, base_url):
+    page = browser.new_page()
+    page.goto(base_url + "/courses/spring-2027/advanced-machine-learning/")
+    assert page.locator("main h1 ~ p").first.inner_text().splitlines()[-1] == "Location: CSE 120"
+    page.close()
