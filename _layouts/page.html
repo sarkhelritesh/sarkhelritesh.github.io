@@ -91,13 +91,16 @@
 
       // The mail icon opens the mail app and also copies the address, for people without one
       var mail = document.querySelector('.profile a[href^="mailto:"]'), note = document.querySelector('.note'), timer;
+      function say(text) {
+        clearTimeout(timer);
+        note.textContent = text;
+        timer = setTimeout(function () { note.textContent = ''; }, text === 'Email copied' ? 3000 : 8000);
+      }
       mail.addEventListener('click', function () {
-        if (!navigator.clipboard) return;
-        navigator.clipboard.writeText(mail.getAttribute('href').slice(7)).then(function () {
-          clearTimeout(timer);
-          note.textContent = 'Email copied';
-          timer = setTimeout(function () { note.textContent = ''; }, 3000);
-        }, function () {});
+        var address = mail.getAttribute('href').slice(7);
+        function plain() { say(address); } // the browser would not copy it, so show it
+        if (!navigator.clipboard) return plain();
+        navigator.clipboard.writeText(address).then(function () { say('Email copied'); }, plain);
       });
 
       // Fetches the site's other pages in the background, so that they open at once.

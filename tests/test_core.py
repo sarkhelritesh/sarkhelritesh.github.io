@@ -152,9 +152,31 @@ def test_mail_icon_still_works_if_copying_is_not_allowed(page):
     page.evaluate("""() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no'));
       window.addEventListener('click', e => { window.stopped = e.defaultPrevented; e.preventDefault(); }); }""")
     page.click(".profile a[href^='mailto:']")
-    page.wait_for_timeout(200)
+    page.wait_for_function("document.querySelector('.note').textContent !== ''", timeout=1000)
     assert page.evaluate("window.stopped") is False
-    assert page.inner_text(".note") == "", "it never claims to have copied when it has not"
+    assert page.inner_text(".note") == "ritesh@cse.iitkgp.ac.in", "shows the address, and never claims to have copied it"
+    box = page.locator(".note").bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= page.viewport_size["width"]
+
+
+def test_a_hand_cursor_always_means_a_link_or_button(page):
+    for path in paths():
+        page.goto(path)
+        dead = page.evaluate("""() => [...document.body.querySelectorAll('*')]
+          .filter(e => getComputedStyle(e).cursor === 'pointer' && !e.closest('a[href], button')).map(e => e.outerHTML.slice(0, 80))""")
+        assert dead == [], path
+
+
+def test_a_click_anywhere_on_a_course_opens_its_syllabus(page):
+    page.goto("/courses/")
+    rows = page.locator(".courses li:has(a)")
+    assert rows.count() >= 3
+    for row in rows.all():
+        name = row.locator("strong")
+        name.scroll_into_view_if_needed()
+        hit = name.evaluate("""e => { const r = e.getClientRects()[0];
+          return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('a')?.href }""")
+        assert hit == row.locator("a").evaluate("a => a.href"), name.inner_text()
 
 
 # ---- Content ----

@@ -98,6 +98,9 @@ main p { margin: 0 0 16px; }
 main > ul { margin: 0 0 18px; padding-left: 22px; }
 main li { margin-bottom: 9px; }
 main li::marker { color: var(--muted); }
+/* A click anywhere on a course opens its syllabus */
+.courses li { position: relative; width: fit-content; }
+.courses li a::after { content: ""; position: absolute; inset: 0; }
 strong { color: var(--heading); }
 .muted { color: var(--muted); }
 
